@@ -1,0 +1,48 @@
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { LogoMark } from "./Logo";
+import { EASE, EMAIL, INSTAGRAM, goTo } from "./content";
+
+const Legal = ({ title, onClose }) => {
+  useEffect(() => {
+    window.__lenis?.stop();
+    return () => { window.__lenis?.start(); };
+  }, []);
+  return (
+    <motion.div className="legal" data-testid="legal-overlay" data-lenis-prevent
+      initial={{ y: "100%" }} animate={{ y: "0%" }} exit={{ y: "100%" }} transition={{ duration: 0.9, ease: EASE }}>
+      <div className="wrap legal-in">
+        <span className="eyebrow">Rechtliches</span>
+        <h2 data-testid="legal-title">{title}</h2>
+        <p className="muted">[Platzhalter] Hier kommt euer rechtlich geprüfter Text hin. Impressum und Datenschutzerklärung sind in Deutschland Pflicht.</p>
+        <button className="btn btn-dark" onClick={onClose} data-testid="legal-close-button"><span>Schließen</span></button>
+      </div>
+    </motion.div>
+  );
+};
+
+export const Footer = () => {
+  const [legal, setLegal] = useState(null);
+  const year = new Date().getFullYear();
+  return (
+    <footer className="footer sec-dark" data-testid="footer">
+      <div className="wrap">
+        <div className="footer-top">
+          <p className="ital footer-slogan">The beauty of your story.</p>
+          <button className="btn btn-light" onClick={() => goTo("kontakt")} data-testid="footer-inquiry-button"><span>Termin anfragen</span></button>
+        </div>
+        <div className="footer-word" aria-hidden="true"><LogoMark size={64} /><span>poetryofmoments</span></div>
+        <div className="footer-row">
+          <span>© {year} poetryofmoments · Dresden</span>
+          <a href={`mailto:${EMAIL}`} data-testid="footer-email-link">{EMAIL}</a>
+          <span>{INSTAGRAM}</span>
+          <div className="footer-legal">
+            <button onClick={() => setLegal("Impressum")} data-testid="footer-impressum-button">Impressum</button>
+            <button onClick={() => setLegal("Datenschutz")} data-testid="footer-datenschutz-button">Datenschutz</button>
+          </div>
+        </div>
+      </div>
+      <AnimatePresence>{legal && <Legal title={legal} onClose={() => setLegal(null)} />}</AnimatePresence>
+    </footer>
+  );
+};

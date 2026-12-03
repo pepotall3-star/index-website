@@ -1,92 +1,127 @@
 import asyncio
-from contextlib import suppress
-from fastapi import FastAPI, APIRouter, Query
-from dotenv import load_dotenv
-from starlette.middleware.cors import CORSMiddleware
-from motor.motor_asyncio import AsyncIOMotorClient
-from pymongo import ASCENDING, DESCENDING, IndexModel
-import os
 import logging
-from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+import os
+import time
 import uuid
+from collections import defaultdict, deque
+from contextlib import suppress
 from datetime import datetime, timezone
+from html import escape
+from pathlib import Path
+from typing import Literal, Optional
 
+from dotenv import load_dotenv
+from fastapi import APIRouter, FastAPI, HTTPException, Request
+from motor.motor_asyncio import AsyncIOMotorClient
+from pydantic import BaseModel, EmailStr, Field
+from pymongo import DESCENDING, IndexModel
+from starlette.middleware.cors import CORSMiddleware
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection
+from emailer import EMAIL_FROM_NAME, send_email  # noqa: E402
+
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-# One entry per collection: every field a route filters, sorts or dedupes on. Add the index in the same edit as the query.
+OWNER_EMAIL = "hello@poetryofmoments.com"
+
 INDEXES: dict[str, list[IndexModel]] = {
-    "status_checks": [
-        IndexModel([("id", ASCENDING)], name="id", unique=True),
-        IndexModel([("timestamp", DESCENDING)], name="timestamp_desc"),
+    "contact_requests": [
+        IndexModel([("created_at", DESCENDING)], name="created_at_desc"),
     ],
 }
+
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
 
 
 async def ensure_indexes() -> None:
     for collection, models in INDEXES.items():
-        for model in models:  # one at a time so a bad spec skips only itself
+        for model in models:
             try:
                 await db[collection].create_indexes([model])
-            except Exception as exc:  # never block boot on an index; the log line names what to fix
-                logging.getLogger(__name__).error("ensure_indexes(%s.%s): %s", collection, model.document["name"], exc)
+            except Exception as exc:
+                logger.error("ensure_indexes(%s.%s): %s", collection, model.document["name"], exc)
 
-# Create the main app without a prefix
+
 app = FastAPI()
-
-# Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
+ShootingType = Literal["Hochzeit", "Paar", "Familie", "Schwangerschaft"]
 
-# Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
-    
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
+class ContactIn(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    email: EmailStr
+    shooting_type: ShootingType
+    wish_date: Optional[str] = Field(default=None, max_length=20)
+    message: str = Field(min_length=1, max_length=5000)
 
-# Add your routes to the router instead of directly to app
+
+class ContactOut(BaseModel):
+    id: str
+    success: bool
+
+
+_hits: dict[str, deque] = defaultdict(deque)
+RATE_LIMIT, RATE_WINDOW = 5, 600
+
+
+def _rate_limited(ip: str) -> bool:
+    now = time.monotonic()
+    q = _hits[ip]
+    while q and now - q[0] > RATE_WINDOW:
+        q.popleft()
+    if len(q) >= RATE_LIMIT:
+        return True
+    q.append(now)
+    return False
+
+
+def _owner_html(d: ContactIn) -> str:
+    rows = [("Name", d.name), ("E-Mail", str(d.email)), ("Shooting", d.shooting_type),
+            ("Wunschdatum", d.wish_date or "–")]
+    cells = "".join(
+        f'<tr><td style="padding:6px 16px 6px 0;color:#6f675f;font-size:12px;letter-spacing:2px;text-transform:uppercase">{escape(k)}</td>'
+        f'<td style="padding:6px 0;color:#292725;font-size:15px">{escape(v)}</td></tr>' for k, v in rows)
+    msg = escape(d.message).replace("\n", "<br>")
+    return (f'<table role="presentation" width="100%" style="background:#F8F5F0"><tr><td style="padding:32px;font-family:Georgia,serif">'
+            f'<p style="font-size:20px;color:#292725;margin:0 0 20px">Neue Anfrage über die Website</p>'
+            f'<table role="presentation">{cells}</table>'
+            f'<p style="margin:24px 0 8px;color:#6f675f;font-size:12px;letter-spacing:2px;text-transform:uppercase">Nachricht</p>'
+            f'<p style="color:#292725;font-size:15px;line-height:1.6;font-family:Arial,sans-serif">{msg}</p>'
+            f'<p style="font-size:12px;color:#8a8079;margin-top:32px">Gesendet von {escape(EMAIL_FROM_NAME)}. '
+            f'Antworte direkt an {escape(str(d.email))}.</p></td></tr></table>')
+
+
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "poetryofmoments api"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
-    
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
-    
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks(limit: int = Query(20, ge=1, le=100)):
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).sort("timestamp", -1).limit(limit).to_list(limit)
-    
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
-    
-    return status_checks
+@api_router.post("/contact", response_model=ContactOut)
+async def create_contact(payload: ContactIn, request: Request):
+    ip = (request.headers.get("x-forwarded-for") or (request.client.host if request.client else "")).split(",")[0].strip()
+    if _rate_limited(ip):
+        raise HTTPException(429, "Zu viele Anfragen, bitte versuche es später erneut.")
+    req_id = str(uuid.uuid4())
+    doc = {"id": req_id, **payload.model_dump(mode="json"),
+           "created_at": datetime.now(timezone.utc).isoformat(), "email_status": "pending"}
+    await db.contact_requests.insert_one(doc)
+    status = "sent"
+    try:
+        await send_email(to=[OWNER_EMAIL], subject=f"Anfrage: {payload.shooting_type} – {payload.name}",
+                         html=_owner_html(payload), idempotency_key=f"contact-{req_id}")
+    except Exception as exc:
+        status = "failed"
+        logger.warning("Contact email failed for %s: %s", req_id, exc)
+    await db.contact_requests.update_one({"id": req_id}, {"$set": {"email_status": status}})
+    return ContactOut(id=req_id, success=True)
 
-# Include the router in the main app
+
 app.include_router(api_router)
 
 app.add_middleware(
@@ -97,20 +132,15 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger(__name__)
 
 @app.on_event("startup")
 async def start_index_build():
-    app.state.index_task = asyncio.create_task(ensure_indexes())  # background: a big index build must not block boot
+    app.state.index_task = asyncio.create_task(ensure_indexes())
+
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
-    app.state.index_task.cancel()  # stop a build still running before its client closes
+    app.state.index_task.cancel()
     with suppress(asyncio.CancelledError):
         await app.state.index_task
     client.close()

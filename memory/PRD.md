@@ -1,0 +1,30 @@
+# PRD – poetryofmoments
+
+## Original problem statement
+"Erstelle mir eine Website auf Grundlage dieses Index" (uploaded index.html of the photography brand poetryofmoments with 15 embedded photos).
+
+User choices: keep content/brand of the original but with elevated design; contact requests stored in DB + emailed; missing photos filled with stock; About text: "Wir sind ein Ehepaar aus Dresden, teilen die Leidenschaft für die Fotografie … Weitere Einblicke in uns und unsere Arbeit folgen bald."
+
+## Architecture
+- React (CRA) + framer-motion + lenis; components in /app/frontend/src/site/*
+- Photos in /app/frontend/public/photos (15 user photos extracted from index.html + 9 Unsplash stock: family-2..5, maternity-2..5, about)
+- FastAPI: POST /api/contact → MongoDB `contact_requests` + Emergent managed email (emailer.py, email_guard.py) to hello@poetryofmoments.com; in-memory rate limit 5/10min per IP
+
+## User personas
+Couples planning weddings, families, expecting mothers in/around Dresden.
+
+## Core requirements
+Kinetic hero (arch photo, masked line reveal, 3D tilt, parallax), editorial marquee, 4 chapters (Weddings, Couples, Family, Maternity) with sliders + lightbox, About (couple from Dresden), contact form, legal overlays, SVG logo/favicon, German language.
+
+## Implemented (2026-12-03)
+- Full single-page site, menu overlay, side index, lightbox, contact form w/ DB + email
+- Verified: desktop 1440 + mobile 390 screenshots, form submit, lightbox, menu
+
+## Known issues
+- hello@poetryofmoments.com domain has no mail server → email is rejected (422); requests still saved in DB. Needs a real inbox.
+- Impressum/Datenschutz are placeholders.
+
+## Backlog
+- P0: real owner email address; legal texts
+- P1: admin view for inquiries; replace stock photos with own photos
+- P2: Instagram feed, testimonials, packages/prices

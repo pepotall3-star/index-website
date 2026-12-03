@@ -1,0 +1,275 @@
+{
+  "project_name": "poetryofmoments",
+  "app_type": "portfolio_landing_page",
+  "language": "de",
+  "concept_and_identity": {
+    "brand_name": "poetryofmoments",
+    "slogan": "The beauty of your story.",
+    "location": "Dresden & Europaweit",
+    "story": "Wir sind ein verheiratetes Fotografenpaar aus Dresden und Eltern von zwei wunderbaren Kindern. Gemeinsam halten wir eure ungestellten Momente fest – ehrlich, poetisch und zeitlos. Unser Herz schlägt besonders für Hochzeiten, emotionale Paargeschichten, innige Familienbande und den Zauber werdender Mütter.",
+    "chapters": [
+      {
+        "id": "weddings",
+        "roman": "Kapitel I",
+        "title": "Weddings",
+        "tagline": "Zwei Seelen. Ein Versprechen. Wahre Emotionen.",
+        "verse": "In deinen Augen fand ich mein Zuhause, im Rauschen dieses Tages den ewigen Augenblick.",
+        "description": "Ganztägige Hochzeitsreportagen mit feinem Gespür für unbemerkte Blicke, Freudentränen und die ungestellte Feier eurer Liebe."
+      },
+      {
+        "id": "couples",
+        "roman": "Kapitel II",
+        "title": "Couples",
+        "tagline": "Intimität, Zärtlichkeit & unbändige Lebendigkeit.",
+        "verse": "Keine Posen, keine Masken – nur die Wärme zwischen euren Händen und die Stille vor dem Lachen.",
+        "description": "Authentische Paarshootings im goldenen Abendlicht, in rauer Natur oder gemütlich bei euch zu Hause."
+      },
+      {
+        "id": "family",
+        "roman": "Kapitel III",
+        "title": "Family",
+        "tagline": "Das wilde, laute, wundervolle Leben.",
+        "verse": "Kleine Hände in großen Händen, flüchtige Jahre, für immer bewahrt im Licht.",
+        "description": "Als Eltern von zwei Kindern wissen wir: Familienmomente vergehen im Flug. Wir fangen das unperfekte, lebendige Glück eurer Familie ein."
+      },
+      {
+        "id": "maternity",
+        "roman": "Kapitel IV",
+        "title": "Maternity",
+        "tagline": "Die stille Magie eines neuen Anfangs.",
+        "verse": "Ein Herzschlag unter deinem Herzen – das wohl zarteste Wunder der Welt.",
+        "description": "Sinnliche, würdevolle Schwangerschaftsfotografie, die deine Stärke, Vorfreude und natürliche Anmut zelebriert."
+      }
+    ]
+  },
+  "typography": {
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap",
+    "primary_headline_font": "'Cinzel', serif",
+    "editorial_italic_font": "'Playfair Display', serif",
+    "body_font": "'Jost', sans-serif",
+    "hierarchy": {
+      "hero_h1": "text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight font-serif text-[#292725]",
+      "chapter_title": "text-4xl sm:text-5xl lg:text-6xl font-light tracking-wide uppercase font-serif",
+      "section_h2": "text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight font-serif text-[#292725]",
+      "sub_headline": "text-xl sm:text-2xl font-light italic font-serif text-[#6D635B]",
+      "card_h3": "text-lg sm:text-xl font-medium tracking-normal text-[#292725]",
+      "body": "text-base leading-relaxed text-[#544D47] font-light",
+      "eyebrow_overline": "text-xs uppercase tracking-[0.25em] text-[#8C7A6B] font-medium"
+    }
+  },
+  "colors": {
+    "archetype": "ORGANIC & EARTHY (Archetype 1) with Luxury Editorial Tint",
+    "palette": {
+      "ivory_bg": "#F8F5F0",
+      "beige_surface": "#E9DED2",
+      "sand_accent": "#D4C1AD",
+      "warm_stone": "#BAA793",
+      "charcoal_primary": "#292725",
+      "charcoal_muted": "#544D47",
+      "terracotta_cta": "#8B5A3C",
+      "terracotta_hover": "#73492F",
+      "gold_subtle": "#C5A880",
+      "border_subtle": "rgba(41, 39, 37, 0.12)",
+      "card_surface": "rgba(248, 245, 240, 0.85)",
+      "header_glass": "rgba(248, 245, 240, 0.82)"
+    },
+    "contrast_compliance": {
+      "charcoal_on_ivory": "13.4:1 (Passes AAA)",
+      "muted_on_ivory": "7.1:1 (Passes AAA)",
+      "terracotta_on_beige": "4.8:1 (Passes AA)",
+      "charcoal_on_sand": "8.2:1 (Passes AAA)"
+    }
+  },
+  "visual_enhancers": {
+    "header": {
+      "type": "Floating editorial glass with subtle border",
+      "classes": "fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-[#F8F5F0]/85 border-b border-[#292725]/10 px-6 sm:px-12 py-4 flex items-center justify-between transition-all duration-300",
+      "elements": [
+        "Brand monogram / SVG logo 'poetryofmoments' with Dresden caption",
+        "Desktop navigation links with hover micro-line animation",
+        "Primary CTA button: 'Termin anfragen'",
+        "Mobile responsive drawer menu with accessible touch targets"
+      ]
+    },
+    "desktop_side_index_nav": {
+      "type": "Right-aligned vertical dot & chapter index",
+      "position": "fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col gap-5 items-end",
+      "items": [
+        {"id": "hero", "label": "Intro"},
+        {"id": "weddings", "label": "I. Weddings"},
+        {"id": "couples", "label": "II. Couples"},
+        {"id": "family", "label": "III. Family"},
+        {"id": "maternity", "label": "IV. Maternity"},
+        {"id": "about", "label": "Über uns"},
+        {"id": "contact", "label": "Kontakt"}
+      ]
+    },
+    "editorial_marquee": {
+      "type": "Smooth slow editorial ribbon",
+      "speed": "25s infinite linear drift",
+      "items": [
+        "Weddings", "Couples", "Family", "Maternity", "Dresden & Worldwide", "The Beauty of Your Story"
+      ],
+      "styling": "border-y border-[#292725]/10 py-5 bg-[#E9DED2]/40 text-sm tracking-[0.25em] uppercase font-serif text-[#292725]/80"
+    },
+    "overlays_and_modals": {
+      "impressum_overlay": "Accessible modal dialog using Radix Dialog / custom overlay with backdrop-blur-md bg-black/40 and inner ivory container",
+      "datenschutz_overlay": "Accessible modal dialog containing GDPR compliant German data privacy information",
+      "lightbox_modal": "Full-size photo lightbox view with smooth zoom and keyboard escape handling"
+    }
+  },
+  "image_urls": {
+    "hero_cover": {
+      "url": "https://images.unsplash.com/photo-1761211488163-67bc659a8180?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwxfHxlbW90aW9uYWwlMjB3ZWRkaW5nJTIwY291cGxlJTIwcG9ydHJhaXQlMjBvdXRkb29yJTIwZ29sZGVuJTIwaG91cnxlbnwwfHx8fDE3OTYzMjYzOTh8MA&ixlib=rb-4.1.0&q=85",
+      "aspect_ratio": "3:4 vertical or full-bleed responsive",
+      "caption": "Brautpaar im goldenen Abendlicht",
+      "category": "hero"
+    },
+    "weddings_slider": [
+      {
+        "id": "wedding_1",
+        "url": "https://images.unsplash.com/photo-1761211488163-67bc659a8180?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwxfHxlbW90aW9uYWwlMjB3ZWRkaW5nJTIwY291cGxlJTIwcG9ydHJhaXQlMjBvdXRkb29yJTIwZ29sZGVuJTIwaG91cnxlbnwwfHx8fDE3OTYzMjYzOTh8MA&ixlib=rb-4.1.0&q=85",
+        "caption": "Inniger Sonnenuntergang",
+        "ratio": "3:4"
+      },
+      {
+        "id": "wedding_2",
+        "url": "https://images.unsplash.com/photo-1767127428139-dbc4bbaf150f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwyfHxlbW90aW9uYWwlMjB3ZWRkaW5nJTIwY291cGxlJTIwcG9ydHJhaXQlMjBvdXRkb29yJTIwZ29sZGVuJTIwaG91cnxlbnwwfHx8fDE3OTYzMjYzOTh8MA&ixlib=rb-4.1.0&q=85",
+        "caption": "Umarmung unter Bäumen",
+        "ratio": "3:4"
+      },
+      {
+        "id": "wedding_3",
+        "url": "https://images.unsplash.com/photo-1752826420897-dd15076c1a8f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHw0fHxlbW90aW9uYWwlMjB3ZWRkaW5nJTIwY291cGxlJTIwcG9ydHJhaXQlMjBvdXRkb29yJTIwZ29sZGVuJTIwaG91cnxlbnwwfHx8fDE3OTYzMjYzOTh8MA&ixlib=rb-4.1.0&q=85",
+        "caption": "Echtes Lachen & Zuneigung",
+        "ratio": "3:4"
+      },
+      {
+        "id": "wedding_4",
+        "url": "https://images.unsplash.com/photo-1782787539989-eafb5040e888?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwzfHxlbW90aW9uYWwlMjB3ZWRkaW5nJTIwY291cGxlJTIwcG9ydHJhaXQlMjBvdXRkb29yJTIwZ29sZGVuJTIwaG91cnxlbnwwfHx8fDE3OTYzMjYzOTh8MA&ixlib=rb-4.1.0&q=85",
+        "caption": "Elegantes Brautporträt im Sommerfeld",
+        "ratio": "3:4"
+      },
+      {
+        "id": "wedding_5",
+        "url": "https://images.pexels.com/photos/31558934/pexels-photo-31558934.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "caption": "Romantischer Moment bei Abenddämmerung",
+        "ratio": "3:4"
+      },
+      {
+        "id": "wedding_6",
+        "url": "https://images.pexels.com/photos/22021207/pexels-photo-22021207.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "caption": "Zarte Berührung im Sonnenlicht",
+        "ratio": "3:4"
+      }
+    ],
+    "couples_slider": [
+      {
+        "id": "couple_1",
+        "url": "https://images.unsplash.com/photo-1540076156429-35ffe82b7870?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHwxfHxpbnRpbWF0ZSUyMGNvdXBsZSUyMHRlbmRlcm5lc3MlMjB3YXJtJTIwc3VubGlnaHQlMjBwb3J0cmFpdHxlbnwwfHx8fDE3OTYzMjYzOTh8MA&ixlib=rb-4.1.0&q=85",
+        "caption": "Kuss auf die Stirn im warmen Licht",
+        "ratio": "3:4"
+      },
+      {
+        "id": "couple_2",
+        "url": "https://images.unsplash.com/photo-1569432020930-5468012dac64?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHwzfHxpbnRpbWF0ZSUyMGNvdXBsZSUyMHRlbmRlcm5lc3MlMjB3YXJtJTIwc3VubGlnaHQlMjBwb3J0cmFpdHxlbnwwfHx8fDE3OTYzMjYzOTh8MA&ixlib=rb-4.1.0&q=85",
+        "caption": "Magische Nähe im Grünen",
+        "ratio": "3:4"
+      },
+      {
+        "id": "couple_3",
+        "url": "https://images.unsplash.com/photo-1638548132276-1d738a18e546?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHw0fHxpbnRpbWF0ZSUyMGNvdXBsZSUyMHRlbmRlcm5lc3MlMjB3YXJtJTIwc3VubGlnaHQlMjBwb3J0cmFpdHxlbnwwfHx8fDE3OTYzMjYzOTh8MA&ixlib=rb-4.1.0&q=85",
+        "caption": "Vertrauter Blick & leises Flüstern",
+        "ratio": "3:4"
+      },
+      {
+        "id": "couple_4",
+        "url": "https://images.unsplash.com/photo-1545343403-03e407630152?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHwyfHxpbnRpbWF0ZSUyMGNvdXBsZSUyMHRlbmRlcm5lc3MlMjB3YXJtJTIwc3VubGlnaHQlMjBwb3J0cmFpdHxlbnwwfHx8fDE3OTYzMjYzOTh8MA&ixlib=rb-4.1.0&q=85",
+        "caption": "Hingabe und Geborgenheit",
+        "ratio": "3:4"
+      },
+      {
+        "id": "couple_5",
+        "url": "https://images.pexels.com/photos/31558934/pexels-photo-31558934.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "caption": "Goldener Ausklang des Tages",
+        "ratio": "3:4"
+      },
+      {
+        "id": "couple_6",
+        "url": "https://images.pexels.com/photos/22021207/pexels-photo-22021207.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "caption": "Liebe ohne Worte",
+        "ratio": "3:4"
+      }
+    ],
+    "family_feature": {
+      "id": "family_hero",
+      "url": "https://images.unsplash.com/photo-1756982477606-f943be86ca36?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHw0fHxmYW1pbHklMjB3aXRoJTIwY2hpbGRyZW4lMjBvdXRkb29ycyUyMHdhcm0lMjBzdW5saWdodHxlbnwwfHx8fDE3OTYzMjYzOTh8MA&ixlib=rb-4.1.0&q=85",
+      "caption": "Eltern küssen sich mit ihren beiden Kindern im Sonnenlicht",
+      "ratio": "3:4"
+    },
+    "family_slider_extra": [
+      {
+        "id": "family_2",
+        "url": "https://images.unsplash.com/photo-1738747727575-266dfcf18cf2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwzfHxmYW1pbHklMjB3aXRoJTIwY2hpbGRyZW4lMjBvdXRkb29ycyUyMHdhcm0lMjBzdW5saWdodHxlbnwwfHx8fDE3OTYzMjYzOTh8MA&ixlib=rb-4.1.0&q=85",
+        "caption": "Vater hält sein Kind liebevoll auf dem Arm",
+        "ratio": "3:4"
+      },
+      {
+        "id": "family_3",
+        "url": "https://images.pexels.com/photos/19510841/pexels-photo-19510841.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "caption": "Gemeinsam am Wasser im Abendrot",
+        "ratio": "3:4"
+      }
+    ],
+    "maternity_feature": {
+      "id": "maternity_hero",
+      "url": "https://images.unsplash.com/photo-1782787539989-eafb5040e888?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwzfHxlbW90aW9uYWwlMjB3ZWRkaW5nJTIwY291cGxlJTIwcG9ydHJhaXQlMjBvdXRkb29yJTIwZ29sZGVuJTIwaG91cnxlbnwwfHx8fDE3OTYzMjYzOTh8MA&ixlib=rb-4.1.0&q=85",
+      "caption": "Werdende Mama im sanften Licht eines Sommerabends",
+      "ratio": "3:4"
+    },
+    "about_photographers_portrait": {
+      "url": "https://images.unsplash.com/photo-1540076156429-35ffe82b7870?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHwxfHxpbnRpbWF0ZSUyMGNvdXBsZSUyMHRlbmRlcm5lc3MlMjB3YXJtJTIwc3VubGlnaHQlMjBwb3J0cmFpdHxlbnwwfHx8fDE3OTYzMjYzOTh8MA&ixlib=rb-4.1.0&q=85",
+      "caption": "Wir zwei: Fotografenpaar aus Dresden, verheiratet und Eltern von 2 Kindern",
+      "ratio": "3:4"
+    }
+  },
+  "backend_integration": {
+    "contact_submission_endpoint": "/api/contact",
+    "mongo_collection": "contact_requests",
+    "fields": [
+      {"name": "name", "type": "string", "required": true, "label": "Eure Namen"},
+      {"name": "email", "type": "email", "required": true, "label": "E-Mail-Adresse"},
+      {"name": "shooting_type", "type": "string", "required": true, "options": ["Hochzeit", "Paarshooting", "Familienreportage", "Babybauch / Maternity"], "label": "Art der Begleitung"},
+      {"name": "wish_date", "type": "string", "required": false, "label": "Wunschdatum"},
+      {"name": "message", "type": "string", "required": true, "label": "Eure Geschichte / Nachricht"}
+    ],
+    "email_dispatch": "Store in MongoDB collection 'contact_requests', log notification dispatch and send JSON response with success: true"
+  },
+  "component_structure": {
+    "src/components/Header.js": "Floating header with brand logo, nav links, CTA button and mobile drawer with data-testid='header'",
+    "src/components/Hero.js": "Kinetic hero with line-by-line reveal, 3:4 portrait cover photo with slow Ken Burns effect, refined scroll cue",
+    "src/components/Marquee.js": "Slow editorial ribbon separating hero and chapters",
+    "src/components/ChapterSection.js": "Reusable chapter component for Kapitel I (Weddings), II (Couples), III (Family), IV (Maternity) with huge outlined numeral/title, verse, story text and responsive horizontal snap photo slider with next/prev buttons and lightbox trigger",
+    "src/components/AboutSection.js": "Story of the couple from Dresden, parenting two kids, philosophy of authentic documentation, framed double-bordered portrait",
+    "src/components/ContactSection.js": "Accessible form with Shadcn/Tailwind inputs, select dropdown for shooting type, date selection, error handling and Sonner toast feedback",
+    "src/components/SideDotNav.js": "Desktop floating chapter dots indicator reflecting scroll position",
+    "src/components/LightboxModal.js": "Full-size photo inspection dialog",
+    "src/components/LegalModals.js": "Impressum and Datenschutz dialog overlays with data-testid attributes",
+    "src/components/Footer.js": "Editorial footer with big brand typography, social links, copyright, and legal modal links"
+  },
+  "instructions_to_main_agent": [
+    "Install any required icons or helpers if needed, but note that framer-motion, lucide-react, embla-carousel-react, sonner and axios are ALREADY installed in frontend/package.json.",
+    "Add Google Fonts link for 'Cinzel', 'Jost', and 'Playfair Display' into /app/frontend/public/index.html or @import in index.css.",
+    "Implement the backend POST /api/contact in /app/backend/server.py saving to db.contact_requests with validation and timestamps.",
+    "Ensure every interactive element has kebab-case data-testid (e.g. data-testid='contact-submit-button', data-testid='shooting-type-select', data-testid='nav-link-weddings', etc.).",
+    "Preserve pure .js/.jsx syntax (do not create .tsx files as this is a JS React environment).",
+    "Ensure all 15 photo slots are populated with the high-resolution curated image URLs provided in image_urls, styled with 3:4 aspect ratio classes (aspect-[3/4] object-cover rounded-none md:rounded-sm).",
+    "Maintain high contrast: Dark charcoal text on ivory/beige backgrounds. Never use full transparent backgrounds in headers or modal dialogs."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+    "anti_ai_rules": "Avoid generic centering, avoid neon purple tech gradients, avoid generic inter sans headings. Use Cinzel for headlines, Jost for body, warm ivory/beige backgrounds (#F8F5F0 / #E9DED2), generous spacing (py-24 to py-36).",
+    "contrast_rule": "Ensure 4.5:1 minimum contrast. Charcoal #292725 on Ivory #F8F5F0 has 13.4:1 contrast ratio.",
+    "accessibility": "Buttons, inputs and modals must be keyboard navigable with clear focus-visible outlines.",
+    "toast_notifications": "Use Sonner for toast notification when contact form is submitted successfully."
+  }
+}
