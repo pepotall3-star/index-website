@@ -1,8 +1,24 @@
-import { useRef } from "react";
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { MaskLines } from "./Motion";
-import { EASE, HERO_IMG } from "./content";
+import { EASE } from "./content";
 import { useGo } from "./nav";
+
+const SLIDES = [
+  { src: "/photos/hero.jpg", label: "I · Hochzeiten", alt: "Brautpaar im weichen Abendlicht" },
+  { src: "/photos/couple-1.jpg", label: "II · Paare", alt: "Paar in inniger Umarmung" },
+  { src: "/photos/family-1.jpg", label: "III · Familien", alt: "Mama hebt ihre kleine Tochter in die Luft" },
+  { src: "/photos/maternity-1.jpg", label: "IV · Schwangerschaft", alt: "Schwangere Frau im Abendlicht auf einer Wiese" },
+];
+
+const useSlideIndex = (n, ms) => {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI((v) => (v + 1) % n), ms);
+    return () => clearInterval(t);
+  }, [n, ms]);
+  return i;
+};
 
 const useTilt = () => {
   const mx = useMotionValue(0);
@@ -28,6 +44,7 @@ export const Hero = () => {
   const fade = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
   const { rotateX, rotateY, onMove, onLeave } = useTilt();
   const go = useGo();
+  const slide = useSlideIndex(SLIDES.length, 5500);
 
   return (
     <section id="start" ref={ref} className="hero" onMouseMove={onMove} onMouseLeave={onLeave} data-testid="hero-section">
@@ -38,11 +55,25 @@ export const Hero = () => {
           initial={{ clipPath: "inset(100% 0% 0% 0%)" }} animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
           transition={{ duration: 1.8, ease: EASE, delay: 0.15 }}
         >
-          <motion.img
-            src={HERO_IMG} alt="Brautpaar im weichen Abendlicht" style={{ y: imgY }}
-            initial={{ scale: 1.4 }} animate={{ scale: 1.08 }} transition={{ duration: 2.8, ease: EASE, delay: 0.15 }}
-          />
+          <motion.div className="hero-slides" style={{ y: imgY }}
+            initial={{ scale: 1.4 }} animate={{ scale: 1.08 }} transition={{ duration: 2.8, ease: EASE, delay: 0.15 }}>
+            <AnimatePresence initial={false}>
+              <motion.img key={SLIDES[slide].src} src={SLIDES[slide].src} alt={SLIDES[slide].alt} data-testid="hero-slide-image"
+                initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
+                transition={{ opacity: { duration: 1.8, ease: "easeInOut" }, scale: { duration: 6, ease: "easeOut" } }} />
+            </AnimatePresence>
+          </motion.div>
           <div className="hero-arch-shade" />
+          <div className="hero-slide-label" aria-live="polite">
+            <AnimatePresence initial={false}>
+              <motion.span key={slide} data-testid="hero-slide-label" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.9, ease: EASE }}>
+                {SLIDES[slide].label}
+              </motion.span>
+            </AnimatePresence>
+          </div>
+          <div className="hero-slide-dots" aria-hidden="true">
+            {SLIDES.map((s, i) => <i key={s.src} className={i === slide ? "on" : ""} />)}
+          </div>
         </motion.div>
         <motion.span className="hero-arch-line" aria-hidden="true"
           initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.6, ease: EASE, delay: 1.1 }} />
