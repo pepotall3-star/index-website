@@ -320,18 +320,25 @@ em { font-family: var(--ital); font-style: italic; text-transform: none; letter-
 .offer-sec .wrap { position: relative; }
 .tone-hochzeit { background: #D9D4CA; }
 .tone-hochzeit .offer-numeral { right: auto; left: -0.03em; }
-.wed-layout { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 100px); align-items: start; }
-.tone-hochzeit .wed-strip { position: sticky; top: 120px; }
-.tone-hochzeit .wed-strip { padding: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.wed-layout { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 6vw, 110px); align-items: center; }
+.tone-hochzeit .wed-strip { align-items: start; }
+.tone-hochzeit .wed-strip { padding: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tone-hochzeit .wed-strip .wed-img:nth-child(even) { margin-top: clamp(40px, 8vw, 120px); }
+.tone-hochzeit .wed-price-box { padding: clamp(20px, 2.4vw, 32px); }
+.wed-price-row { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; flex-wrap: wrap; }
+.wed-price-row .wed-price { margin: 0.2rem 0 0; }
+.wed-note { margin: 1rem 0 0; font-size: 0.92rem; color: var(--muted); line-height: 1.6; }
+.tone-hochzeit .offer-text { margin-bottom: 1rem; }
 .tone-hochzeit .wed-price-box { border-color: var(--stone); margin-top: 1.4rem; }
 .tone-hochzeit .wed-from { color: #7a5a42; }
 .tone-hochzeit .wed-price { font-size: clamp(2.2rem, 3.6vw, 3.4rem); }
 @media (max-width: 1000px) {
   .wed-layout { grid-template-columns: minmax(0, 1fr); }
-  .tone-hochzeit .wed-strip { order: -1; position: static; }
+  .tone-hochzeit .wed-strip { order: -1; }
 }
 @media (max-width: 760px) {
   .tone-hochzeit .wed-strip { display: flex; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); }
+  .tone-hochzeit .wed-strip .wed-img:nth-child(even) { margin-top: 0; }
 }
 .tone-paare { background: var(--beige); }
 .tone-familien { background: var(--ivory); }

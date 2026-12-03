@@ -68,14 +68,18 @@ export const Wedding = () => {
             <p className="offer-text">Als Fotografenpaar begleiten wir Hochzeiten mit viel Herz, einem Blick für echte Emotionen und Liebe zum Detail.</p>
           </Reveal>
           <Reveal delay={0.15} className="wed-price-box">
-            <span className="wed-from">Hochzeitsbegleitungen</span>
-            <span className="wed-price" data-testid="wedding-price">ab 1.090 €</span>
-            <p className="muted">Jede Hochzeit ist einzigartig. Deshalb erstellen wir euch gerne ein individuelles Angebot, passend zu euren Wünschen und der gewünschten Begleitungsdauer.</p>
-            <button className="btn btn-dark" onClick={() => go("/#kontakt")} data-testid="wedding-inquiry-button"><span>Hochzeit anfragen</span></button>
+            <div className="wed-price-row">
+              <div>
+                <span className="wed-from">Hochzeitsbegleitungen</span>
+                <span className="wed-price" data-testid="wedding-price">ab 1.090 €</span>
+              </div>
+              <button className="btn btn-dark" onClick={() => go("/#kontakt")} data-testid="wedding-inquiry-button"><span>Hochzeit anfragen</span></button>
+            </div>
+            <p className="wed-note">Jede Hochzeit ist einzigartig. Deshalb erstellen wir euch gerne ein individuelles Angebot, passend zu euren Wünschen und der gewünschten Begleitungsdauer.</p>
           </Reveal>
         </div>
         <div className="wed-strip">
-          {WEDDING_IMGS.slice(0, 3).map((src, i) => (
+          {WEDDING_IMGS.slice(0, 2).map((src, i) => (
             <motion.div key={src} className="wed-img" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.1 }}>
               <motion.div variants={{ hidden: { clipPath: "inset(100% 0% 0% 0%)" }, show: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.4, ease: EASE, delay: i * 0.1 } } }}>
                 <img src={src} alt={`Hochzeitsreportage von poetryofmoments, Bild ${i + 1}`} loading="lazy" />

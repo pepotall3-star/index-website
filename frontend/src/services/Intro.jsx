@@ -58,8 +58,8 @@ const InView = ({ className, children }) => (
 
 const OfferCopy = ({ o, n }) => (
   <div className="offer-copy">
-    <Reveal><span className="eyebrow">Nr. {n}</span></Reveal>
-    <MaskLines as="h3" className="offer-title" lines={[o.title]} />
+    <Reveal><span className="eyebrow">Nr. {n} · {o.title}</span></Reveal>
+    <MaskLines as="h3" className="offer-title" lines={[o.heading]} testId={`offer-${o.id}-title`} />
     <Reveal delay={0.1}>
       <p className="ch-verse">{o.sub}</p>
       <p className="offer-text">{o.text}</p>

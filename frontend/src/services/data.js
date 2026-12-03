@@ -11,15 +11,15 @@ export const INCLUDED = [
 
 export const OFFERS = [
   {
-    id: "paare", title: "Paar\u00ADfotografie", sub: "Eure Liebe. Eure Geschichte.", img: p("couple-3"), img2: p("couple-5"),
+    id: "paare", title: "Paar\u00ADfotografie", heading: "Love Stories", sub: "Eure Liebe. Eure Geschichte.", img: p("couple-3"), img2: p("couple-5"),
     text: "Die kleinen Blicke, das gemeinsame Lachen und die N\u00e4he zwischen euch \u2013 oft sind es gerade die unscheinbaren Augenblicke, die am meisten bedeuten. Wir m\u00f6chten eure Verbindung so festhalten, wie sie wirklich ist: authentisch, ungezwungen und voller Gef\u00fchl.",
   },
   {
-    id: "familien", title: "Familien\u00ADfotografie", sub: "Die kleinen Momente werden zu den gr\u00f6\u00dften Erinnerungen.", img: p("family-1"),
+    id: "familien", title: "Familien\u00ADfotografie", heading: "Family Moments", sub: "Die kleinen Momente werden zu den gr\u00f6\u00dften Erinnerungen.", img: p("family-1"),
     text: "Kinder wachsen viel zu schnell und jeder gemeinsame Augenblick ist einzigartig. Wir halten eure Familienzeit so fest, wie sie ist: voller Lachen, N\u00e4he, kleiner Abenteuer und echter Emotionen. Ohne k\u00fcnstliches Posieren, sondern mit ganz viel Nat\u00fcrlichkeit.",
   },
   {
-    id: "schwangerschaft", title: "Schwangerschafts\u00ADfotografie", sub: "Ein kleines Wunder w\u00e4chst.", img: p("maternity-1"),
+    id: "schwangerschaft", title: "Schwangerschafts\u00ADfotografie", heading: "Waiting for You", sub: "Ein kleines Wunder w\u00e4chst.", img: p("maternity-1"),
     text: "Eine ganz besondere Zeit voller Vorfreude, Liebe und Ver\u00e4nderungen. Wir halten diese einzigartigen Monate f\u00fcr euch fest und schaffen Erinnerungen an eine Zeit, die viel zu schnell vergeht.",
   },
 ];
