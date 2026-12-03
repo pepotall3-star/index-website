@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { MaskLines } from "./Motion";
 import { EASE } from "./content";
 import { useGo } from "./nav";
@@ -20,49 +20,30 @@ const useSlideIndex = (n, ms) => {
   return i;
 };
 
-const useTilt = () => {
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const cfg = { stiffness: 60, damping: 18 };
-  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-9, 9]), cfg);
-  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [7, -7]), cfg);
-  const onMove = (e) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    mx.set((e.clientX - r.left) / r.width - 0.5);
-    my.set((e.clientY - r.top) / r.height - 0.5);
-  };
-  const onLeave = () => { mx.set(0); my.set(0); };
-  return { rotateX, rotateY, onMove, onLeave };
-};
-
 export const Hero = () => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
-  const archY = useTransform(scrollYProgress, [0, 1], ["0%", "-12%"]);
   const textY = useTransform(scrollYProgress, [0, 1], ["0%", "-38%"]);
   const fade = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
-  const { rotateX, rotateY, onMove, onLeave } = useTilt();
   const go = useGo();
   const slide = useSlideIndex(SLIDES.length, 5500);
 
   return (
-    <section id="start" ref={ref} className="hero" onMouseMove={onMove} onMouseLeave={onLeave} data-testid="hero-section">
+    <section id="start" ref={ref} className="hero" data-testid="hero-section">
       <div className="hero-grain" aria-hidden="true" />
-      <motion.div className="hero-stage" style={{ y: archY }}>
+      <div className="hero-stage">
         <motion.div
-          className="hero-arch" style={{ rotateX, rotateY }} data-testid="hero-image"
-          initial={{ clipPath: "inset(100% 0% 0% 0%)" }} animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
-          transition={{ duration: 1.8, ease: EASE, delay: 0.15 }}
+          className="hero-arch" data-testid="hero-image"
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+          transition={{ duration: 1.4, ease: "easeOut", delay: 0.1 }}
         >
-          <motion.div className="hero-slides" style={{ y: imgY }}
-            initial={{ scale: 1.4 }} animate={{ scale: 1.08 }} transition={{ duration: 2.8, ease: EASE, delay: 0.15 }}>
+          <div className="hero-slides">
             <AnimatePresence initial={false}>
               <motion.img key={SLIDES[slide].src} src={SLIDES[slide].src} alt={SLIDES[slide].alt} data-testid="hero-slide-image"
-                initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
-                transition={{ opacity: { duration: 1.8, ease: "easeInOut" }, scale: { duration: 6, ease: "easeOut" } }} />
+                initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+                transition={{ duration: 1.8, ease: "easeInOut" }} />
             </AnimatePresence>
-          </motion.div>
+          </div>
           <div className="hero-arch-shade" />
           <div className="hero-slide-label" aria-live="polite">
             <AnimatePresence initial={false}>
@@ -76,8 +57,8 @@ export const Hero = () => {
           </div>
         </motion.div>
         <motion.span className="hero-arch-line" aria-hidden="true"
-          initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.6, ease: EASE, delay: 1.1 }} />
-      </motion.div>
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.4, delay: 0.6 }} />
+      </div>
 
       <motion.div className="hero-copy" style={{ y: textY, opacity: fade }}>
         <MaskLines as="h1" onLoad delay={0.06} className="hero-title" testId="hero-title"
