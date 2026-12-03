@@ -56,32 +56,33 @@ export const CompleteGallery = () => (
 export const Wedding = () => {
   const go = useGo();
   return (
-    <section className="sv-wed sec-dark" data-testid="services-wedding">
-      <div className="wrap">
-        <Reveal><span className="eyebrow">Nr. I · Hochzeitsfotografie</span></Reveal>
-        <MaskLines as="h2" className="caps-title wed-title" lines={["Your Wedding", "Story"]} testId="wedding-title" />
-        <Reveal delay={0.1}><p className="ch-verse">Einer der schönsten Tage eures Lebens. Für immer in Bildern.</p></Reveal>
-      </div>
-      <div className="wed-strip">
-        {WEDDING_IMGS.map((src, i) => (
-          <motion.div key={src} className="wed-img" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.1 }}>
-            <motion.div variants={{ hidden: { clipPath: "inset(100% 0% 0% 0%)" }, show: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.4, ease: EASE, delay: i * 0.1 } } }}>
-              <img src={src} alt={`Hochzeitsreportage Bild ${i + 1}`} loading="lazy" />
+    <section className="offer-sec tone-hochzeit" data-testid="services-wedding">
+      <span className="offer-numeral" aria-hidden="true">I</span>
+      <div className="wrap wed-layout">
+        <div className="offer-copy">
+          <Reveal><span className="eyebrow">Nr. I · Hochzeitsfotografie</span></Reveal>
+          <MaskLines as="h3" className="offer-title" lines={["Your Wedding Story"]} testId="wedding-title" />
+          <Reveal delay={0.1}>
+            <p className="ch-verse">Einer der schönsten Tage eures Lebens. Für immer in Bildern.</p>
+            <p className="offer-text">Euer Hochzeitstag ist voller einzigartiger Augenblicke. Das nervöse Lächeln vor dem Ja-Wort, die Freudentränen, die Umarmungen und das gemeinsame Lachen. Wir möchten nicht nur zeigen, wie euer Tag aussah, sondern auch, wie er sich angefühlt hat.</p>
+            <p className="offer-text">Als Fotografenpaar begleiten wir Hochzeiten mit viel Herz, einem Blick für echte Emotionen und Liebe zum Detail.</p>
+          </Reveal>
+          <Reveal delay={0.15} className="wed-price-box">
+            <span className="wed-from">Hochzeitsbegleitungen</span>
+            <span className="wed-price" data-testid="wedding-price">ab 1.090 €</span>
+            <p className="muted">Jede Hochzeit ist einzigartig. Deshalb erstellen wir euch gerne ein individuelles Angebot, passend zu euren Wünschen und der gewünschten Begleitungsdauer.</p>
+            <button className="btn btn-dark" onClick={() => go("/#kontakt")} data-testid="wedding-inquiry-button"><span>Hochzeit anfragen</span></button>
+          </Reveal>
+        </div>
+        <div className="wed-strip">
+          {WEDDING_IMGS.slice(0, 3).map((src, i) => (
+            <motion.div key={src} className="wed-img" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.1 }}>
+              <motion.div variants={{ hidden: { clipPath: "inset(100% 0% 0% 0%)" }, show: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.4, ease: EASE, delay: i * 0.1 } } }}>
+                <img src={src} alt={`Hochzeitsreportage von poetryofmoments, Bild ${i + 1}`} loading="lazy" />
+              </motion.div>
             </motion.div>
-          </motion.div>
-        ))}
-      </div>
-      <div className="wrap wed-grid">
-        <Reveal>
-          <p>Euer Hochzeitstag ist voller einzigartiger Augenblicke. Das nervöse Lächeln vor dem Ja-Wort, die Freudentränen, die Umarmungen und das gemeinsame Lachen. Wir möchten nicht nur zeigen, wie euer Tag aussah, sondern auch, wie er sich angefühlt hat.</p>
-          <p>Als Fotografenpaar begleiten wir Hochzeiten mit viel Herz, einem Blick für echte Emotionen und Liebe zum Detail.</p>
-        </Reveal>
-        <Reveal delay={0.12} className="wed-price-box">
-          <span className="wed-from">Hochzeitsbegleitungen</span>
-          <span className="wed-price" data-testid="wedding-price">ab 1.090 €</span>
-          <p className="muted">Jede Hochzeit ist einzigartig. Deshalb erstellen wir euch gerne ein individuelles Angebot, passend zu euren Wünschen und der gewünschten Begleitungsdauer.</p>
-          <button className="btn btn-light" onClick={() => go("/#kontakt")} data-testid="wedding-inquiry-button"><span>Hochzeit anfragen</span></button>
-        </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

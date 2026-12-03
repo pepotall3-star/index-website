@@ -118,7 +118,6 @@ export const Offers = () => (
         <section key={o.id} className={`offer-sec tone-${o.id}`} data-testid={`offer-${o.id}`}>
           <span className="offer-numeral" aria-hidden="true">{["II", "III", "IV"][i]}</span>
           <div className="wrap">
-            {i === 0 && <Reveal><span className="eyebrow offers-eyebrow">Shooting-Angebote</span></Reveal>}
             <Layout o={o} />
             {i === OFFERS.length - 1 && (
               <Reveal className="offers-note"><p>Für Paar-, Familien- und Schwangerschaftsshootings gilt dieselbe Preisstruktur.</p></Reveal>
