@@ -9,6 +9,7 @@ import { Footer } from "@/site/Footer";
 import { RouteScroll } from "@/site/nav";
 import Home from "@/pages/Home";
 import Portfolio from "@/pages/Portfolio";
+import PortfolioCategory from "@/pages/PortfolioCategory";
 import Leistungen from "@/pages/Leistungen";
 
 const useLenis = () => {
@@ -34,6 +35,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/portfolio" element={<Portfolio />} />
+            <Route path="/portfolio/:slug" element={<PortfolioCategory />} />
             <Route path="/leistungen" element={<Leistungen />} />
             <Route path="*" element={<Home />} />
           </Routes>

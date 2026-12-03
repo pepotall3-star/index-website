@@ -5,25 +5,25 @@ export const EASE = [0.16, 1, 0.3, 1];
 
 export const CHAPTERS = [
   {
-    id: "weddings", roman: "I", title: "Weddings", de: "Hochzeiten",
+    id: "weddings", slug: "hochzeiten", roman: "I", title: "Weddings", de: "Hochzeiten",
     verse: "Zwischen dem Ja und dem ersten Tanz liegen tausend leise Momente.",
     text: "Romantische Hochzeiten, echte Emotionen, elegante Details und unvergessliche Augenblicke. Euer Tag, so erinnert, wie er sich angefühlt hat.",
     images: series("wedding", 6),
   },
   {
-    id: "couples", roman: "II", title: "Couples", de: "Paare",
+    id: "couples", slug: "paare", roman: "II", title: "Couples", de: "Paare",
     verse: "Ihr zwei, ein bisschen Licht und alle Zeit der Welt.",
     text: "Liebevolle, natürliche und authentische Paarfotografie. Keine steifen Posen, nur die Leichtigkeit, zusammen zu sein.",
     images: series("couple", 6),
   },
   {
-    id: "family", roman: "III", title: "Family", de: "Familie",
+    id: "family", slug: "familien", roman: "III", title: "Family", de: "Familie",
     verse: "Das Chaos von heute ist die schönste Erinnerung von morgen.",
     text: "Ungestellte Familienmomente, Nähe, Lachen und echte Verbundenheit. Eure Familie, genau so, wie sie ist.",
     images: series("family", 5),
   },
   {
-    id: "maternity", roman: "IV", title: "Maternity", de: "Schwangerschaft",
+    id: "maternity", slug: "schwangerschaft", roman: "IV", title: "Maternity", de: "Schwangerschaft",
     verse: "Zwei Herzen, ein Rhythmus, und die Welt hält kurz den Atem an.",
     text: "Ästhetische Schwangerschaftsfotografie: Weiblichkeit und die besondere Zeit vor der Geburt.",
     images: series("maternity", 5),

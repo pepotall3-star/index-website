@@ -12,7 +12,7 @@ export const Intro = () => {
         <ul className="intro-index">
           {CHAPTERS.map((c) => (
             <li key={c.id}>
-              <button onClick={() => go(`/portfolio#${c.id}`)} data-testid={`intro-chapter-${c.id}`}>
+              <button onClick={() => go(`/portfolio/${c.slug}`)} data-testid={`intro-chapter-${c.id}`}>
                 <span>{c.roman}</span>{c.de}
               </button>
             </li>
