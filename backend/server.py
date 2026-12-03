@@ -26,7 +26,7 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-OWNER_EMAIL = "hello@poetryofmoments.com"
+OWNER_EMAIL = "poetzschfotografie@gmail.com"
 
 INDEXES: dict[str, list[IndexModel]] = {
     "contact_requests": [
