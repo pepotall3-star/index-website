@@ -226,7 +226,13 @@ em { font-family: var(--ital); font-style: italic; text-transform: none; letter-
 .legal { position: fixed; inset: 0; z-index: 85; background: var(--ivory); color: var(--char); overflow: auto; display: flex; align-items: center; }
 .legal-in { max-width: 820px; }
 .legal h2 { font-size: clamp(2.4rem, 6vw, 5rem); margin-bottom: 1.6rem; }
-.legal p { margin-bottom: 2.4rem; }
+.legal { align-items: flex-start; }
+.legal-in { padding-top: clamp(96px, 12vh, 140px); padding-bottom: 80px; }
+.legal-body { margin-bottom: 2.8rem; }
+.legal-sec { padding: 1.4rem 0; border-top: 1px solid rgba(41, 39, 37, 0.15); }
+.legal-sec h3 { font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); font-family: var(--sans); margin-bottom: 0.7rem; }
+.legal-sec p { margin: 0; line-height: 1.7; }
+.legal > .wrap > p { margin-bottom: 2.4rem; }
 
 /* responsive */
 @media (max-width: 900px) {

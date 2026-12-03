@@ -2,6 +2,24 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { LogoMark } from "./Logo";
 import { EASE, EMAIL, INSTAGRAM, goTo } from "./content";
+import { LEGAL } from "./legal";
+
+const LegalBody = ({ title }) => {
+  const sections = LEGAL[title];
+  if (!sections) {
+    return <p className="muted">[Platzhalter] Hier kommt eure Datenschutzerklärung hin.</p>;
+  }
+  return (
+    <div className="legal-body" data-testid="legal-body">
+      {sections.map(([h, lines]) => (
+        <div key={h} className="legal-sec">
+          <h3>{h}</h3>
+          {lines.map((l) => <p key={l}>{l}</p>)}
+        </div>
+      ))}
+    </div>
+  );
+};
 
 const Legal = ({ title, onClose }) => {
   useEffect(() => {
@@ -14,7 +32,7 @@ const Legal = ({ title, onClose }) => {
       <div className="wrap legal-in">
         <span className="eyebrow">Rechtliches</span>
         <h2 data-testid="legal-title">{title}</h2>
-        <p className="muted">[Platzhalter] Hier kommt euer rechtlich geprüfter Text hin. Impressum und Datenschutzerklärung sind in Deutschland Pflicht.</p>
+        <LegalBody title={title} />
         <button className="btn btn-dark" onClick={onClose} data-testid="legal-close-button"><span>Schließen</span></button>
       </div>
     </motion.div>
