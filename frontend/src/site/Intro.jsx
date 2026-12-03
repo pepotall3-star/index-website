@@ -1,7 +1,10 @@
 import { MaskLines, Reveal } from "./Motion";
-import { CHAPTERS, goTo } from "./content";
+import { CHAPTERS } from "./content";
+import { useGo } from "./nav";
 
-export const Intro = () => (
+export const Intro = () => {
+  const go = useGo();
+  return (
   <section className="intro sec-ivory" data-testid="intro-section">
     <div className="wrap intro-grid">
       <Reveal className="intro-side">
@@ -9,7 +12,7 @@ export const Intro = () => (
         <ul className="intro-index">
           {CHAPTERS.map((c) => (
             <li key={c.id}>
-              <button onClick={() => goTo(c.id)} data-testid={`intro-chapter-${c.id}`}>
+              <button onClick={() => go(`/portfolio#${c.id}`)} data-testid={`intro-chapter-${c.id}`}>
                 <span>{c.roman}</span>{c.de}
               </button>
             </li>
@@ -25,4 +28,5 @@ export const Intro = () => (
       </div>
     </div>
   </section>
-);
+  );
+};

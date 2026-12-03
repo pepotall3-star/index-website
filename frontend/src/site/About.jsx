@@ -1,12 +1,14 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { MaskLines, Reveal } from "./Motion";
-import { ABOUT_IMG, EASE, goTo } from "./content";
+import { ABOUT_IMG, EASE } from "./content";
+import { useGo } from "./nav";
 
 const FACTS = [["Zuhause", "Dresden"], ["Wir", "Ein Ehepaar"], ["Familie", "Eltern von zwei Kindern"]];
 
 export const About = () => {
   const ref = useRef(null);
+  const go = useGo();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
   return (
@@ -31,7 +33,7 @@ export const About = () => {
             <dl className="about-facts">
               {FACTS.map(([k, v]) => (<div key={k}><dt>{k}</dt><dd>{v}</dd></div>))}
             </dl>
-            <button className="btn btn-dark" onClick={() => goTo("kontakt")} data-testid="about-contact-button"><span>Lasst uns sprechen</span></button>
+            <button className="btn btn-dark" onClick={() => go("/#kontakt")} data-testid="about-contact-button"><span>Lasst uns sprechen</span></button>
           </Reveal>
         </div>
       </div>

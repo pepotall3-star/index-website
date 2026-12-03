@@ -2,7 +2,8 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { MaskLines, Reveal } from "./Motion";
 import { Slider } from "./Slider";
-import { EASE, goTo } from "./content";
+import { EASE } from "./content";
+import { useGo } from "./nav";
 
 const Cover = ({ c, onOpen }) => {
   const ref = useRef(null);
@@ -21,10 +22,11 @@ const Cover = ({ c, onOpen }) => {
   );
 };
 
-export const Chapter = ({ c, index, onOpen }) => {
-  const dark = index % 2 === 0;
+export const Chapter = ({ c, index, onOpen, shift = 0 }) => {
+  const dark = (index + shift) % 2 === 0;
+  const go = useGo();
   return (
-    <section id={c.id} className={`chapter ${dark ? "sec-dark" : "sec-beige"} ${index % 2 ? "flip" : ""}`} data-testid={`chapter-${c.id}`}>
+    <section id={c.id} className={`chapter ${dark ? "sec-dark" : "sec-beige"} ${(index + shift) % 2 ? "flip" : ""}`} data-testid={`chapter-${c.id}`}>
       <span className="ch-numeral" aria-hidden="true">{c.roman}</span>
       <div className="wrap ch-grid">
         <div className="ch-copy">
@@ -33,7 +35,7 @@ export const Chapter = ({ c, index, onOpen }) => {
           <Reveal delay={0.1}><p className="ch-verse">{c.verse}</p></Reveal>
           <Reveal delay={0.2}>
             <p className="ch-text">{c.text}</p>
-            <button className={`btn ${dark ? "btn-light" : "btn-dark"}`} onClick={() => goTo("kontakt")} data-testid={`${c.id}-inquiry-button`}>
+            <button className={`btn ${dark ? "btn-light" : "btn-dark"}`} onClick={() => go("/#kontakt")} data-testid={`${c.id}-inquiry-button`}>
               <span>{c.de} anfragen</span>
             </button>
           </Reveal>

@@ -32,9 +32,18 @@ export const CHAPTERS = [
 
 export const NAV = [
   ["start", "Start"],
-  ...CHAPTERS.map((c) => [c.id, c.title]),
+  ["werke", "Portfolio"],
+  ["angebote", "Leistungen"],
   ["about", "Über uns"],
   ["kontakt", "Kontakt"],
+];
+
+export const NAV_LINKS = [
+  ["/", "Start", "start"],
+  ["/portfolio", "Portfolio", "portfolio"],
+  ["/leistungen", "Preise & Leistungen", "leistungen"],
+  ["/#about", "Über uns", "about"],
+  ["/#kontakt", "Kontakt", "kontakt"],
 ];
 
 export const HERO_IMG = p("hero");

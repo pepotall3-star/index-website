@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { LogoMark } from "./Logo";
-import { EASE, EMAIL, INSTAGRAM, goTo } from "./content";
+import { EASE, EMAIL, INSTAGRAM } from "./content";
+import { useGo } from "./nav";
 import { LEGAL } from "./legal";
 
 const Line = ({ text }) => {
@@ -51,13 +52,14 @@ const Legal = ({ title, onClose }) => {
 
 export const Footer = () => {
   const [legal, setLegal] = useState(null);
+  const go = useGo();
   const year = new Date().getFullYear();
   return (
     <footer className="footer sec-dark" data-testid="footer">
       <div className="wrap">
         <div className="footer-top">
           <p className="ital footer-slogan">The beauty of your story.</p>
-          <button className="btn btn-light" onClick={() => goTo("kontakt")} data-testid="footer-inquiry-button"><span>Termin anfragen</span></button>
+          <button className="btn btn-light" onClick={() => go("/#kontakt")} data-testid="footer-inquiry-button"><span>Termin anfragen</span></button>
         </div>
         <div className="footer-word" aria-hidden="true"><LogoMark size={64} /><span>poetryofmoments</span></div>
         <div className="footer-row">
@@ -65,6 +67,8 @@ export const Footer = () => {
           <a href={`mailto:${EMAIL}`} data-testid="footer-email-link">{EMAIL}</a>
           <span>{INSTAGRAM}</span>
           <div className="footer-legal">
+            <button onClick={() => go("/portfolio")} data-testid="footer-portfolio-link">Portfolio</button>
+            <button onClick={() => go("/leistungen")} data-testid="footer-services-link">Preise &amp; Leistungen</button>
             <button onClick={() => setLegal("Impressum")} data-testid="footer-impressum-button">Impressum</button>
             <button onClick={() => setLegal("Datenschutz")} data-testid="footer-datenschutz-button">Datenschutz</button>
           </div>

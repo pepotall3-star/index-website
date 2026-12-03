@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Logo } from "./Logo";
-import { NAV, EASE, goTo, EMAIL, INSTAGRAM } from "./content";
+import { NAV_LINKS, EASE, EMAIL, INSTAGRAM } from "./content";
+import { useGo } from "./nav";
 
 const Menu = ({ onClose }) => {
-  const go = (id) => { onClose(); setTimeout(() => goTo(id), 350); };
+  const nav = useGo();
+  const go = (to) => { onClose(); setTimeout(() => nav(to), 350); };
   return (
     <motion.nav
       className="menu" data-testid="menu-overlay" data-lenis-prevent
@@ -13,10 +15,10 @@ const Menu = ({ onClose }) => {
     >
       <button className="menu-close" onClick={onClose} data-testid="menu-close-button">Schließen</button>
       <ul className="menu-list">
-        {NAV.map(([id, label], i) => (
-          <li key={id} className="mask-line">
+        {NAV_LINKS.map(([to, label, slug], i) => (
+          <li key={slug} className="mask-line">
             <motion.button
-              className="menu-link" onClick={() => go(id)} data-testid={`menu-link-${id}`}
+              className="menu-link" onClick={() => go(to)} data-testid={`menu-link-${slug}`}
               initial={{ y: "110%" }} animate={{ y: "0%" }} transition={{ duration: 1, ease: EASE, delay: 0.25 + i * 0.06 }}
             >
               <span className="menu-num">0{i + 1}</span>{label}
@@ -31,15 +33,18 @@ const Menu = ({ onClose }) => {
 
 export const Header = () => {
   const [open, setOpen] = useState(false);
+  const go = useGo();
   useEffect(() => {
     if (open) window.__lenis?.stop(); else window.__lenis?.start();
   }, [open]);
   return (
     <>
       <header className="site-header" data-testid="header">
-        <Logo onClick={() => goTo("start")} />
+        <Logo onClick={() => go("/")} />
         <div className="header-right">
-          <button className="header-link" onClick={() => goTo("kontakt")} data-testid="header-inquiry-link">Anfragen</button>
+          <button className="header-link hide-sm" onClick={() => go("/portfolio")} data-testid="header-portfolio-link">Portfolio</button>
+          <button className="header-link hide-sm" onClick={() => go("/leistungen")} data-testid="header-services-link">Preise &amp; Leistungen</button>
+          <button className="header-link hide-sm" onClick={() => go("/#kontakt")} data-testid="header-inquiry-link">Anfragen</button>
           <button className="header-link menu-btn" onClick={() => setOpen(true)} data-testid="menu-open-button" aria-label="Menü öffnen">
             <span className="menu-lines"><i /><i /></span>Menü
           </button>

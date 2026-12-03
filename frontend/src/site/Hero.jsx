@@ -1,7 +1,8 @@
 import { useRef } from "react";
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { MaskLines } from "./Motion";
-import { EASE, HERO_IMG, goTo } from "./content";
+import { EASE, HERO_IMG } from "./content";
+import { useGo } from "./nav";
 
 const useTilt = () => {
   const mx = useMotionValue(0);
@@ -26,6 +27,7 @@ export const Hero = () => {
   const textY = useTransform(scrollYProgress, [0, 1], ["0%", "-38%"]);
   const fade = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
   const { rotateX, rotateY, onMove, onLeave } = useTilt();
+  const go = useGo();
 
   return (
     <section id="start" ref={ref} className="hero" onMouseMove={onMove} onMouseLeave={onLeave} data-testid="hero-section">
@@ -54,7 +56,7 @@ export const Hero = () => {
       <motion.div className="hero-foot" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, ease: EASE, delay: 1.3 }}>
         <div className="hero-tag">
           <p className="ital" data-testid="hero-slogan">The beauty of your story.</p>
-          <button className="btn btn-light" onClick={() => goTo("weddings")} data-testid="hero-explore-button">
+          <button className="btn btn-light" onClick={() => go("/portfolio")} data-testid="hero-explore-button">
             <span>Explore our work</span>
           </button>
         </div>
