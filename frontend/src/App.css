@@ -231,7 +231,9 @@ em { font-family: var(--ital); font-style: italic; text-transform: none; letter-
 .legal-body { margin-bottom: 2.8rem; }
 .legal-sec { padding: 1.4rem 0; border-top: 1px solid rgba(41, 39, 37, 0.15); }
 .legal-sec h3 { font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); font-family: var(--sans); margin-bottom: 0.7rem; }
-.legal-sec p { margin: 0; line-height: 1.7; }
+.legal-sec p { margin: 0 0 0.5rem; line-height: 1.7; white-space: pre-line; }
+.legal-sec ul { margin: 0.2rem 0 0.8rem; padding-left: 1.2rem; line-height: 1.7; list-style: disc; }
+.legal-sec a { border-bottom: 1px solid currentColor; overflow-wrap: anywhere; }
 .legal > .wrap > p { margin-bottom: 2.4rem; }
 
 /* responsive */

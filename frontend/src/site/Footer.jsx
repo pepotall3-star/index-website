@@ -4,6 +4,16 @@ import { LogoMark } from "./Logo";
 import { EASE, EMAIL, INSTAGRAM, goTo } from "./content";
 import { LEGAL } from "./legal";
 
+const Line = ({ text }) => {
+  if (Array.isArray(text)) return <ul>{text.map((t) => <li key={t}>{t}</li>)}</ul>;
+  const parts = text.split(/(https:\/\/\S+)/);
+  return (
+    <p>{parts.map((s, i) => (s.startsWith("https://")
+      ? <a key={i} href={s} target="_blank" rel="noopener noreferrer">{s}</a>
+      : <span key={i}>{s}</span>))}</p>
+  );
+};
+
 const LegalBody = ({ title }) => {
   const sections = LEGAL[title];
   if (!sections) {
@@ -14,7 +24,7 @@ const LegalBody = ({ title }) => {
       {sections.map(([h, lines]) => (
         <div key={h} className="legal-sec">
           <h3>{h}</h3>
-          {lines.map((l) => <p key={l}>{l}</p>)}
+          {lines.map((l, i) => <Line key={i} text={l} />)}
         </div>
       ))}
     </div>
