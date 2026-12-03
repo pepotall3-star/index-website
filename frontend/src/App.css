@@ -209,7 +209,7 @@ em { font-family: var(--ital); font-style: italic; text-transform: none; letter-
 .field input:focus, .field select:focus, .field textarea:focus { border-bottom-color: var(--char); }
 .field textarea { resize: vertical; min-height: 140px; }
 .btn-wide { justify-self: start; }
-.thanks p { font-family: var(--ital); font-style: italic; font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.4; margin-bottom: 2rem; }
+.thanks p, .mail-cta p { font-family: var(--ital); font-style: italic; font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.4; margin-bottom: 2rem; }
 
 /* footer */
 .footer { padding: clamp(80px, 10vw, 140px) 0 36px; }

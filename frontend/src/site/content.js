@@ -42,6 +42,7 @@ export const ABOUT_IMG = p("about");
 export const EMAIL = "poetzschfotografie@gmail.com";
 export const INSTAGRAM = "@poetryofmoments_";
 export const SHOOTING_TYPES = ["Hochzeit", "Paar", "Familie", "Schwangerschaft"];
+export const CONTACT_FORM_ENABLED = false;
 
 export const goTo = (id) => {
   const el = document.getElementById(id);

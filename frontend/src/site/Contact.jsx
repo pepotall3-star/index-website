@@ -3,7 +3,7 @@ import axios from "axios";
 import { toast } from "sonner";
 import { AnimatePresence, motion } from "framer-motion";
 import { MaskLines, Reveal } from "./Motion";
-import { EASE, EMAIL, INSTAGRAM, SHOOTING_TYPES } from "./content";
+import { EASE, EMAIL, INSTAGRAM, SHOOTING_TYPES, CONTACT_FORM_ENABLED } from "./content";
 
 const API = process.env.REACT_APP_BACKEND_URL;
 
@@ -50,6 +50,15 @@ const ContactForm = ({ onSent }) => {
   );
 };
 
+const MailCta = () => (
+  <div className="mail-cta" data-testid="contact-mail-cta">
+    <p>Schreibt uns einfach eine E-Mail mit ein paar Zeilen zu euch: Art des Shootings, Wunschdatum und eure Geschichte.</p>
+    <a className="btn btn-dark" href={`mailto:${EMAIL}?subject=${encodeURIComponent("Anfrage über die Website")}`} data-testid="contact-mail-button">
+      <span>E-Mail schreiben</span>
+    </a>
+  </div>
+);
+
 export const Contact = () => {
   const [sent, setSent] = useState(false);
   return (
@@ -65,6 +74,7 @@ export const Contact = () => {
             <span className="muted contact-ig" data-testid="contact-instagram">{INSTAGRAM}</span>
           </Reveal>
           <Reveal delay={0.15}>
+            {!CONTACT_FORM_ENABLED ? <MailCta /> : (
             <AnimatePresence initial={false}>
               {sent ? (
                 <motion.div key="t" className="thanks" data-testid="contact-success-message"
@@ -76,6 +86,7 @@ export const Contact = () => {
                 <ContactForm key="f" onSent={() => setSent(true)} />
               )}
             </AnimatePresence>
+            )}
           </Reveal>
         </div>
       </div>

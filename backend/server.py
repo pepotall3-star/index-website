@@ -27,10 +27,12 @@ client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
 OWNER_EMAIL = "poetzschfotografie@gmail.com"
+CONTACT_FORM_ENABLED = False
+RETENTION_DAYS = 90
 
 INDEXES: dict[str, list[IndexModel]] = {
     "contact_requests": [
-        IndexModel([("created_at", DESCENDING)], name="created_at_desc"),
+        IndexModel([("created_at", DESCENDING)], name="created_at_ttl", expireAfterSeconds=RETENTION_DAYS * 86400),
     ],
 }
 
@@ -104,12 +106,14 @@ async def root():
 
 @api_router.post("/contact", response_model=ContactOut)
 async def create_contact(payload: ContactIn, request: Request):
+    if not CONTACT_FORM_ENABLED:
+        raise HTTPException(503, "Das Kontaktformular ist vorübergehend deaktiviert.")
     ip = (request.headers.get("x-forwarded-for") or (request.client.host if request.client else "")).split(",")[0].strip()
     if _rate_limited(ip):
         raise HTTPException(429, "Zu viele Anfragen, bitte versuche es später erneut.")
     req_id = str(uuid.uuid4())
     doc = {"id": req_id, **payload.model_dump(mode="json"),
-           "created_at": datetime.now(timezone.utc).isoformat(), "email_status": "pending"}
+           "created_at": datetime.now(timezone.utc), "email_status": "pending"}
     await db.contact_requests.insert_one(doc)
     status = "sent"
     try:
