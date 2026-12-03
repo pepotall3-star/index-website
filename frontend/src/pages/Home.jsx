@@ -1,5 +1,4 @@
 import { Hero } from "../site/Hero";
-import { Marquee } from "../site/Marquee";
 import { Intro } from "../site/Intro";
 import { PortfolioTeaser, ServicesTeaser } from "../site/Teasers";
 import { About } from "../site/About";
@@ -16,7 +15,6 @@ export default function Home() {
     <>
       <SideIndex />
       <Hero />
-      <Marquee />
       <Intro />
       <PortfolioTeaser />
       <ServicesTeaser />
