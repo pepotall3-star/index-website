@@ -51,37 +51,81 @@ export const Included = () => (
   </section>
 );
 
-const Offer = ({ o, i }) => (
-  <article className={`offer ${i % 2 ? "flip" : ""}`} data-testid={`offer-${o.id}`}>
-    <motion.div className="offer-media" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.1 }}>
-      <motion.div className="offer-main" variants={{ hidden: { clipPath: "inset(10% 10% 10% 10%)" }, show: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.5, ease: EASE } } }}>
-        <img src={o.img} alt={o.title} loading="lazy" />
+const clipIn = (from) => ({ hidden: { clipPath: from }, show: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.5, ease: EASE } } });
+const InView = ({ className, children }) => (
+  <motion.div className={className} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.1 }}>{children}</motion.div>
+);
+
+const OfferCopy = ({ o, n }) => (
+  <div className="offer-copy">
+    <Reveal><span className="eyebrow">Nr. {n}</span></Reveal>
+    <MaskLines as="h3" className="offer-title" lines={[o.title]} />
+    <Reveal delay={0.1}>
+      <p className="ch-verse">{o.sub}</p>
+      <p className="offer-text">{o.text}</p>
+      <a href="#experience" className="text-btn" data-testid={`offer-${o.id}-prices-link`}
+        onClick={(e) => { e.preventDefault(); if (window.__lenis) window.__lenis.scrollTo("#experience"); else document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" }); }}>
+        Zu den Paketen ab 230 €
+      </a>
+    </Reveal>
+  </div>
+);
+
+const CouplesLayout = ({ o }) => (
+  <div className="offer">
+    <InView className="offer-media">
+      <motion.div className="offer-main" variants={clipIn("inset(10% 10% 10% 10%)")}>
+        <img src={o.img} alt={`${o.title} von poetryofmoments`} loading="lazy" />
       </motion.div>
       <motion.div className="offer-sub" variants={{ hidden: { opacity: 0, y: 40 }, show: { opacity: 1, y: 0, transition: { duration: 1.3, ease: EASE, delay: 0.3 } } }}>
         <img src={o.img2} alt="" loading="lazy" />
       </motion.div>
-    </motion.div>
-    <div className="offer-copy">
-      <Reveal><span className="eyebrow">Nr. {["II", "III", "IV"][i]}</span></Reveal>
-      <MaskLines as="h3" className="offer-title" lines={[o.title]} />
-      <Reveal delay={0.1}>
-        <p className="ch-verse">{o.sub}</p>
-        <p className="offer-text">{o.text}</p>
-        <a href="#experience" className="text-btn" data-testid={`offer-${o.id}-prices-link`}
-          onClick={(e) => { e.preventDefault(); document.getElementById("experience") && window.__lenis ? window.__lenis.scrollTo("#experience") : document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" }); }}>
-          Zu den Paketen ab 230 €
-        </a>
-      </Reveal>
-    </div>
-  </article>
+    </InView>
+    <OfferCopy o={o} n="II" />
+  </div>
 );
 
+const FamilyLayout = ({ o }) => (
+  <div className="offer-band">
+    <InView className="band-media">
+      <motion.div className="band-img" variants={clipIn("inset(0% 0% 0% 100%)")}>
+        <img src={o.img} alt={`${o.title} von poetryofmoments`} loading="lazy" />
+      </motion.div>
+    </InView>
+    <Reveal className="band-card" y={50}><OfferCopy o={o} n="III" /></Reveal>
+  </div>
+);
+
+const MaternityLayout = ({ o }) => (
+  <div className="offer-arch">
+    <InView className="arch-media">
+      <motion.div className="arch-img" variants={clipIn("inset(100% 0% 0% 0%)")}>
+        <img src={o.img} alt={`${o.title} von poetryofmoments`} loading="lazy" />
+      </motion.div>
+      <span className="arch-line" aria-hidden="true" />
+    </InView>
+    <OfferCopy o={o} n="IV" />
+  </div>
+);
+
+const LAYOUTS = { paare: CouplesLayout, familien: FamilyLayout, schwangerschaft: MaternityLayout };
+
 export const Offers = () => (
-  <section className="sv-offers sec-beige" data-testid="services-offers">
-    <div className="wrap">
-      <Reveal><span className="eyebrow">Shooting-Angebote</span></Reveal>
-      {OFFERS.map((o, i) => <Offer key={o.id} o={o} i={i} />)}
-      <Reveal className="offers-note"><p>Für Paar-, Familien- und Schwangerschaftsshootings gilt dieselbe Preisstruktur.</p></Reveal>
-    </div>
-  </section>
+  <div data-testid="services-offers">
+    {OFFERS.map((o, i) => {
+      const Layout = LAYOUTS[o.id];
+      return (
+        <section key={o.id} className={`offer-sec tone-${o.id}`} data-testid={`offer-${o.id}`}>
+          <span className="offer-numeral" aria-hidden="true">{["II", "III", "IV"][i]}</span>
+          <div className="wrap">
+            {i === 0 && <Reveal><span className="eyebrow offers-eyebrow">Shooting-Angebote</span></Reveal>}
+            <Layout o={o} />
+            {i === OFFERS.length - 1 && (
+              <Reveal className="offers-note"><p>Für Paar-, Familien- und Schwangerschaftsshootings gilt dieselbe Preisstruktur.</p></Reveal>
+            )}
+          </div>
+        </section>
+      );
+    })}
+  </div>
 );
