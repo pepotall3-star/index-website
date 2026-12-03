@@ -21,7 +21,7 @@ Kinetic hero (arch photo, masked line reveal, 3D tilt, parallax), editorial marq
 - Verified: desktop 1440 + mobile 390 screenshots, form submit, lightbox, menu
 
 ## Known issues
-- 2026-12-03: Inquiry emails now go to poetzschfotografie@gmail.com (send verified, 202). The displayed address on the site is still hello@poetryofmoments.com, which has no mailbox.
+- 2026-12-03: Inquiry emails now go to poetzschfotografie@gmail.com (send verified, 202). Displayed address on the site (contact, menu, footer) also changed to poetzschfotografie@gmail.com.
 - Impressum/Datenschutz are placeholders.
 
 ## Backlog

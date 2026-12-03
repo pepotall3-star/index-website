@@ -39,7 +39,7 @@ export const NAV = [
 
 export const HERO_IMG = p("hero");
 export const ABOUT_IMG = p("about");
-export const EMAIL = "hello@poetryofmoments.com";
+export const EMAIL = "poetzschfotografie@gmail.com";
 export const INSTAGRAM = "@poetryofmoments_";
 export const SHOOTING_TYPES = ["Hochzeit", "Paar", "Familie", "Schwangerschaft"];
 
