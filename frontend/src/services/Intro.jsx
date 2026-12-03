@@ -62,7 +62,7 @@ const Offer = ({ o, i }) => (
       </motion.div>
     </motion.div>
     <div className="offer-copy">
-      <Reveal><span className="eyebrow">Nr. {["I", "II", "III"][i]}</span></Reveal>
+      <Reveal><span className="eyebrow">Nr. {["II", "III", "IV"][i]}</span></Reveal>
       <MaskLines as="h3" className="offer-title" lines={[o.title]} />
       <Reveal delay={0.1}>
         <p className="ch-verse">{o.sub}</p>

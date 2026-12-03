@@ -11,10 +11,10 @@ export default function Leistungen() {
     <>
       <ServicesHero />
       <Included />
+      <Wedding />
       <Offers />
       <Experience />
       <CompleteGallery />
-      <Wedding />
       <Process />
       <Closing />
     </>

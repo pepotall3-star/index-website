@@ -58,7 +58,7 @@ export const Wedding = () => {
   return (
     <section className="sv-wed sec-dark" data-testid="services-wedding">
       <div className="wrap">
-        <Reveal><span className="eyebrow">Hochzeitsfotografie</span></Reveal>
+        <Reveal><span className="eyebrow">Nr. I · Hochzeitsfotografie</span></Reveal>
         <MaskLines as="h2" className="caps-title wed-title" lines={["Your Wedding", "Story"]} testId="wedding-title" />
         <Reveal delay={0.1}><p className="ch-verse">Einer der schönsten Tage eures Lebens. Für immer in Bildern.</p></Reveal>
       </div>
