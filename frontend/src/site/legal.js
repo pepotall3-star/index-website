@@ -8,7 +8,7 @@ export const LEGAL = {
   ],
   Datenschutz: [
     ["Stand", ["Dezember 2026"]],
-    ["1. Verantwortliche Stelle", ["Verantwortlich für die Datenverarbeitung auf dieser Website sind:", "Pötzsch Fotografie", "[Vorname Nachname] und [Vorname Nachname]", "[Straße und Hausnummer]", "[PLZ] Dresden", "Deutschland", "E-Mail: poetzschfotografie@gmail.com"]],
+    ["1. Verantwortliche Stelle", ["Verantwortlich für die Datenverarbeitung auf dieser Website sind:", "Pötzsch Fotografie", "Peter Pötzsch", "Reißigerstr. 14", "01307 Dresden", "Deutschland", "E-Mail: poetzschfotografie@gmail.com"]],
     ["2. Allgemeine Hinweise zur Datenverarbeitung", [
       "Wir nehmen den Schutz eurer persönlichen Daten sehr ernst. Wir behandeln personenbezogene Daten vertraulich und entsprechend den gesetzlichen Datenschutzvorschriften sowie dieser Datenschutzerklärung.",
       "Personenbezogene Daten sind alle Informationen, mit denen ihr persönlich identifiziert werden könnt.",
