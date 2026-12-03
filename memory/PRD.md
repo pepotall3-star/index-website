@@ -23,6 +23,7 @@ Kinetic hero (arch photo, masked line reveal, 3D tilt, parallax), editorial marq
 ## Known issues
 - 2026-12-03: Inquiry emails now go to poetzschfotografie@gmail.com (send verified, 202). Displayed address on the site (contact, menu, footer) also changed to poetzschfotografie@gmail.com.
 - Impressum filled with owner's text (Peter Pötzsch, Dresden); Datenschutz still placeholder.
+- 2026-12-03: PostHog analytics removed from index.html; fonts self-hosted via @fontsource (no Google Fonts requests). Remaining external requests come from the hosting platform: assets.emergent.sh script, Cloudflare (static.cloudflareinsights.com, __cf_bm/cf_clearance cookies).
 
 ## Backlog
 - P0: real owner email address; legal texts
