@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="2" failures="1" skipped="0" tests="4" time="1.408" timestamp="2026-12-04T22:14:39.801392+00:00" hostname="agent-env-256601c1-5232-4e3c-88cd-dd19db324a53"><testcase classname="tests.test_import_samples" name="test_unauth_import_returns_401" time="0.354" /><testcase classname="tests.test_import_samples" name="test_import_first_call_adds_15_skips_1" time="0.481"><error message="failed on setup with &quot;KeyError: 'id'&quot;">tests/test_import_samples.py:38: in token
+    uid = res["id"]
+          ^^^^^^^^^
+E   KeyError: 'id'</error></testcase><testcase classname="tests.test_import_samples" name="test_content_shape_after_import" time="0.228"><failure message="AssertionError: ['TEST Eigene Reportage', 'Ein Tag voller Liebe – Anna &amp; Max']&#10;assert ['TEST Eigene...– Anna &amp; Max'] == ['TEST Eigene...ophie &amp; Paul']&#10;  &#10;  Right contains 3 more items, first extra item: 'Für immer beginnt heute – Julia &amp; Daniel'&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;    [&#10;        'TEST Eigene Reportage',&#10;        'Ein Tag voller Liebe – Anna &amp; Max',...&#10;  &#10;  ...Full output truncated, use '-vv' to show">tests/test_import_samples.py:64: in test_content_shape_after_import
+    assert h_titles == [
+E   AssertionError: ['TEST Eigene Reportage', 'Ein Tag voller Liebe – Anna &amp; Max']
+E   assert ['TEST Eigene...– Anna &amp; Max'] == ['TEST Eigene...ophie &amp; Paul']
+E     
+E     Right contains 3 more items, first extra item: 'Für immer beginnt heute – Julia &amp; Daniel'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E           'TEST Eigene Reportage',
+E           'Ein Tag voller Liebe – Anna &amp; Max',...
+E     
+E     ...Full output truncated, use '-vv' to show</failure></testcase><testcase classname="tests.test_import_samples" name="test_import_second_call_is_idempotent" time="0.000"><error message="failed on setup with &quot;KeyError: 'id'&quot;">tests/test_import_samples.py:38: in token
+    uid = res["id"]
+          ^^^^^^^^^
+E   KeyError: 'id'</error></testcase></testsuite></testsuites>

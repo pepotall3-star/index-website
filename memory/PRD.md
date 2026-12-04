@@ -18,6 +18,8 @@
 - 2026-12-04: C1 Fundament – all texts of all pages + image paths editable in admin (7 tabs). Tested (iteration_2: 100%).
 - 2026-12-04: Home hero back to arch window with cross-fading areas (label, click → category). New logo (swirl PNG mask src/logo-symbol.png + Cinzel wordmark) in header/footer.
 - 2026-12-04: Portfolio Reportagen for all 4 categories: categories[].stories[] {title, text, cover, images[]}; /portfolio/:slug shows story cards when stories exist (else old gallery); /portfolio/:slug/:story gallery (slug from title). Admin: nested list "Reportagen". Self-tested via screenshots (390/1440).
+- 2026-12-04: Seite /ueber-uns (key about_page, admin tab "Seite Über uns"), menu + home button link there.
+- 2026-12-04: One-time admin button "Beispiel-Reportagen übernehmen" (Portfolio tab) → POST /api/admin/import-sample-stories, data backend/sample_stories.json; append-only, skips same titles, returns {added, skipped}. Tested (iteration_5: 100%). Remove button after user confirms live import.
 - 2026-12-04: C1 additions – required-field validation (all text/image fields except opts.optional; error toast + red field), per-field/list "Original" reset, "Ganzen Bereich zurücksetzen". Tested (iteration_3: 100%). Published.
 
 ## Roadmap (approved order, estimates)

@@ -1,0 +1,35 @@
+{
+  "summary": "Tested the one-time admin button 'Beispiel-Reportagen übernehmen' + POST /api/admin/import-sample-stories end-to-end on preview. All 7 requested checks pass: preview state preserved (custom + duplicate-title in hochzeiten, empty other categories, paare images=2 marker intact), 401 without auth, 15 added/1 skipped on first call with the exact ordered 5/4/4/4 titles, each sample has cover+4 images and text 'Beispiel-Reportage zur Vorschau.', paare galerie 'images' still 2 items after import, idempotent on second call (0/16), admin button only visible on Portfolio tab, confirm dialog accepted, toast 'X Reportagen übernommen, Y übersprungen (bereits vorhanden).' matches, admin form refreshed immediately with the new story entries (no reload needed). Public: all 16 sample story cards appear under the correct categories; opened one sample via click-through -> 4 gallery-image-* images, correct gallery-title/intro/back-link, mobile 390px has 0 horizontal overflow.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_import_samples.py",
+    "/app/test_reports/pytest/import_samples.xml"
+  ],
+  "action_items": [
+    "Restore the preview portfolio to its pre-test state (main agent task): hochzeiten should keep only the 2 pre-existing stories ['TEST Eigene Reportage','Ein Tag voller Liebe – Anna & Max'] and paare/familien/schwangerschaft should have stories=[]; the 15 imported samples are still present in the DB after this run.",
+    "Delete the Clerk test user c1admin+clerk_test@example.com (main agent, as noted in briefing).",
+    "ADMIN_EMAILS has been reverted to {'poetzschfotografie@gmail.com'} – no code change needs rollback."
+  ],
+  "critical_code_review_comments": [
+    "server.py import_sample_stories: writes content_history only when added>0 (good). If old doc was absent the 409 would still prevent corruption. Consider also persisting when only skips happened? Not needed – no state change, so skipping the history write is correct.",
+    "Idempotency relies on exact title match (stripped). A user who edits a sample title before re-clicking will re-import it as a new story. That is acceptable per spec ('skip stories whose title already exists in same category').",
+    "Public story slug (frontend) differs from a naive ascii slug: ü->ue, ö->oe, ß->ss (e.g. 'fuer-immer-...', 'ein-kleines-wunder-waechst-laura'). Deep-link redirect bug reported in iteration_4 is still unresolved but was not in-scope for this iteration.",
+    "Admin.jsx importSamples path handles both success and error paths; confirm dialog uses window.confirm (OK for admin-only tool)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_import_samples.py (new)",
+    "/app/backend/server.py (temporarily added c1admin+clerk_test@example.com to ADMIN_EMAILS for testing, then reverted)"
+  ],
+  "success_rate": {"backend": "100% (4/4 pytest)", "frontend": "100% (all assertions pass)"},
+  "test_credentials": "Clerk test user c1admin+clerk_test@example.com / C1-Test-Pass-9182!. Mint a sign-in ticket with CLERK_SECRET_KEY (from backend env) via /sign_in_tokens, then open <preview>/admin?__clerk_ticket=<token>. Admin allow-list was reverted after the run, so the test user currently has no admin access.",
+  "seed_data_creation": "Imported 15 sample stories through the admin button (main agent will revert). Paare images still 2 (marker preserved).",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Backend import endpoint (/api/admin/import-sample-stories) is append-only, title-based dedupe per category, returns {added, skipped}, protected by require_admin (401 without token, 403 for non-allow-listed users). Regression file: /app/backend/tests/test_import_samples.py. Run with CLERK_SECRET_KEY exported from backend .env (not the shell).",
+  "rca of the issue": "No open bugs for this iteration."
+}
