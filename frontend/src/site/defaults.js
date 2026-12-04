@@ -13,7 +13,6 @@ export const HOME_DEFAULTS = {
     { src: "/photos/couple-1.jpg", alt: "Paarshooting: Paar in inniger Umarmung" },
     { src: "/photos/family-1.jpg", alt: "Familienshooting: Mama mit ihrer kleinen Tochter" },
     { src: "/photos/maternity-1.jpg", alt: "Schwangerschaftsshooting im Abendlicht" },
-    { src: "/photos/wedding-1.jpg", alt: "Hochzeit: Brautpaar beim Auszug" },
   ],
   intro_eyebrow: "Prolog",
   intro_verse_1: "Zwischen zwei Atemzügen",
