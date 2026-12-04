@@ -1,0 +1,378 @@
+{
+ "hochzeiten": [
+  {
+   "title": "Ein Tag voller Liebe – Anna & Max",
+   "text": "Beispiel-Reportage zur Vorschau.",
+   "cover": "/photos/wedding-1.jpg",
+   "images": [
+    {
+     "src": "/photos/wedding-1.jpg",
+     "alt": "Ein Tag voller Liebe – Anna & Max, Bild 1"
+    },
+    {
+     "src": "/photos/wedding-2.jpg",
+     "alt": "Ein Tag voller Liebe – Anna & Max, Bild 2"
+    },
+    {
+     "src": "/photos/wedding-3.jpg",
+     "alt": "Ein Tag voller Liebe – Anna & Max, Bild 3"
+    },
+    {
+     "src": "/photos/wedding-4.jpg",
+     "alt": "Ein Tag voller Liebe – Anna & Max, Bild 4"
+    }
+   ]
+  },
+  {
+   "title": "Für immer beginnt heute – Julia & Daniel",
+   "text": "Beispiel-Reportage zur Vorschau.",
+   "cover": "/photos/wedding-2.jpg",
+   "images": [
+    {
+     "src": "/photos/wedding-2.jpg",
+     "alt": "Für immer beginnt heute – Julia & Daniel, Bild 1"
+    },
+    {
+     "src": "/photos/wedding-3.jpg",
+     "alt": "Für immer beginnt heute – Julia & Daniel, Bild 2"
+    },
+    {
+     "src": "/photos/wedding-4.jpg",
+     "alt": "Für immer beginnt heute – Julia & Daniel, Bild 3"
+    },
+    {
+     "src": "/photos/wedding-5.jpg",
+     "alt": "Für immer beginnt heute – Julia & Daniel, Bild 4"
+    }
+   ]
+  },
+  {
+   "title": "Ein Sommer voller Erinnerungen – Lisa & Tom",
+   "text": "Beispiel-Reportage zur Vorschau.",
+   "cover": "/photos/wedding-3.jpg",
+   "images": [
+    {
+     "src": "/photos/wedding-3.jpg",
+     "alt": "Ein Sommer voller Erinnerungen – Lisa & Tom, Bild 1"
+    },
+    {
+     "src": "/photos/wedding-4.jpg",
+     "alt": "Ein Sommer voller Erinnerungen – Lisa & Tom, Bild 2"
+    },
+    {
+     "src": "/photos/wedding-5.jpg",
+     "alt": "Ein Sommer voller Erinnerungen – Lisa & Tom, Bild 3"
+    },
+    {
+     "src": "/photos/wedding-6.jpg",
+     "alt": "Ein Sommer voller Erinnerungen – Lisa & Tom, Bild 4"
+    }
+   ]
+  },
+  {
+   "title": "Zwei Herzen, eine Geschichte – Sophie & Paul",
+   "text": "Beispiel-Reportage zur Vorschau.",
+   "cover": "/photos/wedding-4.jpg",
+   "images": [
+    {
+     "src": "/photos/wedding-4.jpg",
+     "alt": "Zwei Herzen, eine Geschichte – Sophie & Paul, Bild 1"
+    },
+    {
+     "src": "/photos/wedding-5.jpg",
+     "alt": "Zwei Herzen, eine Geschichte – Sophie & Paul, Bild 2"
+    },
+    {
+     "src": "/photos/wedding-6.jpg",
+     "alt": "Zwei Herzen, eine Geschichte – Sophie & Paul, Bild 3"
+    },
+    {
+     "src": "/photos/wedding-1.jpg",
+     "alt": "Zwei Herzen, eine Geschichte – Sophie & Paul, Bild 4"
+    }
+   ]
+  }
+ ],
+ "paare": [
+  {
+   "title": "Einfach wir zwei – Marie & Jonas",
+   "text": "Beispiel-Reportage zur Vorschau.",
+   "cover": "/photos/couple-1.jpg",
+   "images": [
+    {
+     "src": "/photos/couple-1.jpg",
+     "alt": "Einfach wir zwei – Marie & Jonas, Bild 1"
+    },
+    {
+     "src": "/photos/couple-2.jpg",
+     "alt": "Einfach wir zwei – Marie & Jonas, Bild 2"
+    },
+    {
+     "src": "/photos/couple-3.jpg",
+     "alt": "Einfach wir zwei – Marie & Jonas, Bild 3"
+    },
+    {
+     "src": "/photos/couple-4.jpg",
+     "alt": "Einfach wir zwei – Marie & Jonas, Bild 4"
+    }
+   ]
+  },
+  {
+   "title": "Zuhause ist, wo du bist – Clara & Ben",
+   "text": "Beispiel-Reportage zur Vorschau.",
+   "cover": "/photos/couple-2.jpg",
+   "images": [
+    {
+     "src": "/photos/couple-2.jpg",
+     "alt": "Zuhause ist, wo du bist – Clara & Ben, Bild 1"
+    },
+    {
+     "src": "/photos/couple-3.jpg",
+     "alt": "Zuhause ist, wo du bist – Clara & Ben, Bild 2"
+    },
+    {
+     "src": "/photos/couple-4.jpg",
+     "alt": "Zuhause ist, wo du bist – Clara & Ben, Bild 3"
+    },
+    {
+     "src": "/photos/couple-5.jpg",
+     "alt": "Zuhause ist, wo du bist – Clara & Ben, Bild 4"
+    }
+   ]
+  },
+  {
+   "title": "Salzige Luft und große Gefühle – Mia & Felix",
+   "text": "Beispiel-Reportage zur Vorschau.",
+   "cover": "/photos/couple-3.jpg",
+   "images": [
+    {
+     "src": "/photos/couple-3.jpg",
+     "alt": "Salzige Luft und große Gefühle – Mia & Felix, Bild 1"
+    },
+    {
+     "src": "/photos/couple-4.jpg",
+     "alt": "Salzige Luft und große Gefühle – Mia & Felix, Bild 2"
+    },
+    {
+     "src": "/photos/couple-5.jpg",
+     "alt": "Salzige Luft und große Gefühle – Mia & Felix, Bild 3"
+    },
+    {
+     "src": "/photos/couple-6.jpg",
+     "alt": "Salzige Luft und große Gefühle – Mia & Felix, Bild 4"
+    }
+   ]
+  },
+  {
+   "title": "Mit dir durch jede Jahreszeit – Nina & Lukas",
+   "text": "Beispiel-Reportage zur Vorschau.",
+   "cover": "/photos/couple-4.jpg",
+   "images": [
+    {
+     "src": "/photos/couple-4.jpg",
+     "alt": "Mit dir durch jede Jahreszeit – Nina & Lukas, Bild 1"
+    },
+    {
+     "src": "/photos/couple-5.jpg",
+     "alt": "Mit dir durch jede Jahreszeit – Nina & Lukas, Bild 2"
+    },
+    {
+     "src": "/photos/couple-6.jpg",
+     "alt": "Mit dir durch jede Jahreszeit – Nina & Lukas, Bild 3"
+    },
+    {
+     "src": "/photos/couple-1.jpg",
+     "alt": "Mit dir durch jede Jahreszeit – Nina & Lukas, Bild 4"
+    }
+   ]
+  }
+ ],
+ "familien": [
+  {
+   "title": "Unser kleines großes Glück – Familie Weber",
+   "text": "Beispiel-Reportage zur Vorschau.",
+   "cover": "/photos/family-1.jpg",
+   "images": [
+    {
+     "src": "/photos/family-1.jpg",
+     "alt": "Unser kleines großes Glück – Familie Weber, Bild 1"
+    },
+    {
+     "src": "/photos/family-2.jpg",
+     "alt": "Unser kleines großes Glück – Familie Weber, Bild 2"
+    },
+    {
+     "src": "/photos/family-3.jpg",
+     "alt": "Unser kleines großes Glück – Familie Weber, Bild 3"
+    },
+    {
+     "src": "/photos/family-4.jpg",
+     "alt": "Unser kleines großes Glück – Familie Weber, Bild 4"
+    }
+   ]
+  },
+  {
+   "title": "Ein Nachmittag voller Lachen – Familie Schneider",
+   "text": "Beispiel-Reportage zur Vorschau.",
+   "cover": "/photos/family-2.jpg",
+   "images": [
+    {
+     "src": "/photos/family-2.jpg",
+     "alt": "Ein Nachmittag voller Lachen – Familie Schneider, Bild 1"
+    },
+    {
+     "src": "/photos/family-3.jpg",
+     "alt": "Ein Nachmittag voller Lachen – Familie Schneider, Bild 2"
+    },
+    {
+     "src": "/photos/family-4.jpg",
+     "alt": "Ein Nachmittag voller Lachen – Familie Schneider, Bild 3"
+    },
+    {
+     "src": "/photos/family-5.jpg",
+     "alt": "Ein Nachmittag voller Lachen – Familie Schneider, Bild 4"
+    }
+   ]
+  },
+  {
+   "title": "Gemeinsam unterwegs – Familie Hoffmann",
+   "text": "Beispiel-Reportage zur Vorschau.",
+   "cover": "/photos/family-3.jpg",
+   "images": [
+    {
+     "src": "/photos/family-3.jpg",
+     "alt": "Gemeinsam unterwegs – Familie Hoffmann, Bild 1"
+    },
+    {
+     "src": "/photos/family-4.jpg",
+     "alt": "Gemeinsam unterwegs – Familie Hoffmann, Bild 2"
+    },
+    {
+     "src": "/photos/family-5.jpg",
+     "alt": "Gemeinsam unterwegs – Familie Hoffmann, Bild 3"
+    },
+    {
+     "src": "/photos/family-1.jpg",
+     "alt": "Gemeinsam unterwegs – Familie Hoffmann, Bild 4"
+    }
+   ]
+  },
+  {
+   "title": "Generationen voller Liebe – Familie Berger",
+   "text": "Beispiel-Reportage zur Vorschau.",
+   "cover": "/photos/family-4.jpg",
+   "images": [
+    {
+     "src": "/photos/family-4.jpg",
+     "alt": "Generationen voller Liebe – Familie Berger, Bild 1"
+    },
+    {
+     "src": "/photos/family-5.jpg",
+     "alt": "Generationen voller Liebe – Familie Berger, Bild 2"
+    },
+    {
+     "src": "/photos/family-1.jpg",
+     "alt": "Generationen voller Liebe – Familie Berger, Bild 3"
+    },
+    {
+     "src": "/photos/family-2.jpg",
+     "alt": "Generationen voller Liebe – Familie Berger, Bild 4"
+    }
+   ]
+  }
+ ],
+ "schwangerschaft": [
+  {
+   "title": "Ein kleines Wunder wächst – Laura",
+   "text": "Beispiel-Reportage zur Vorschau.",
+   "cover": "/photos/maternity-1.jpg",
+   "images": [
+    {
+     "src": "/photos/maternity-1.jpg",
+     "alt": "Ein kleines Wunder wächst – Laura, Bild 1"
+    },
+    {
+     "src": "/photos/maternity-2.jpg",
+     "alt": "Ein kleines Wunder wächst – Laura, Bild 2"
+    },
+    {
+     "src": "/photos/maternity-3.jpg",
+     "alt": "Ein kleines Wunder wächst – Laura, Bild 3"
+    },
+    {
+     "src": "/photos/maternity-4.jpg",
+     "alt": "Ein kleines Wunder wächst – Laura, Bild 4"
+    }
+   ]
+  },
+  {
+   "title": "Vorfreude zu dritt – Anna & David",
+   "text": "Beispiel-Reportage zur Vorschau.",
+   "cover": "/photos/maternity-2.jpg",
+   "images": [
+    {
+     "src": "/photos/maternity-2.jpg",
+     "alt": "Vorfreude zu dritt – Anna & David, Bild 1"
+    },
+    {
+     "src": "/photos/maternity-3.jpg",
+     "alt": "Vorfreude zu dritt – Anna & David, Bild 2"
+    },
+    {
+     "src": "/photos/maternity-4.jpg",
+     "alt": "Vorfreude zu dritt – Anna & David, Bild 3"
+    },
+    {
+     "src": "/photos/maternity-5.jpg",
+     "alt": "Vorfreude zu dritt – Anna & David, Bild 4"
+    }
+   ]
+  },
+  {
+   "title": "Die Magie des Anfangs – Emilia",
+   "text": "Beispiel-Reportage zur Vorschau.",
+   "cover": "/photos/maternity-3.jpg",
+   "images": [
+    {
+     "src": "/photos/maternity-3.jpg",
+     "alt": "Die Magie des Anfangs – Emilia, Bild 1"
+    },
+    {
+     "src": "/photos/maternity-4.jpg",
+     "alt": "Die Magie des Anfangs – Emilia, Bild 2"
+    },
+    {
+     "src": "/photos/maternity-5.jpg",
+     "alt": "Die Magie des Anfangs – Emilia, Bild 3"
+    },
+    {
+     "src": "/photos/maternity-1.jpg",
+     "alt": "Die Magie des Anfangs – Emilia, Bild 4"
+    }
+   ]
+  },
+  {
+   "title": "Ein neues Kapitel beginnt – Familie Müller",
+   "text": "Beispiel-Reportage zur Vorschau.",
+   "cover": "/photos/maternity-4.jpg",
+   "images": [
+    {
+     "src": "/photos/maternity-4.jpg",
+     "alt": "Ein neues Kapitel beginnt – Familie Müller, Bild 1"
+    },
+    {
+     "src": "/photos/maternity-5.jpg",
+     "alt": "Ein neues Kapitel beginnt – Familie Müller, Bild 2"
+    },
+    {
+     "src": "/photos/maternity-1.jpg",
+     "alt": "Ein neues Kapitel beginnt – Familie Müller, Bild 3"
+    },
+    {
+     "src": "/photos/maternity-2.jpg",
+     "alt": "Ein neues Kapitel beginnt – Familie Müller, Bild 4"
+    }
+   ]
+  }
+ ]
+}

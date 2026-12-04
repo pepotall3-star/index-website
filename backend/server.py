@@ -1,4 +1,5 @@
 import asyncio
+import json
 import logging
 import os
 import time
@@ -166,6 +167,36 @@ async def put_content(key: str, payload: ContentIn, user: dict = Depends(require
         await db.content_history.insert_one({**old, "archived_at": now})
     await db.site_content.update_one({"key": key}, {"$set": {"data": payload.data, "updated_at": now}}, upsert=True)
     return {"ok": True, "updated_at": now}
+
+
+SAMPLE_STORIES = json.loads((Path(__file__).parent / "sample_stories.json").read_text(encoding="utf-8"))
+
+
+@api_router.post("/admin/import-sample-stories")
+async def import_sample_stories(user: dict = Depends(require_admin)):
+    """One-time import: appends the 16 sample stories; existing titles per category are skipped, nothing is removed."""
+    old = await db.site_content.find_one({"key": "portfolio"}, {"_id": 0})
+    cats = (old or {}).get("data", {}).get("categories")
+    if not isinstance(cats, list) or not cats:
+        raise HTTPException(409, "Portfolio-Inhalte fehlen. Bitte den Admin-Bereich neu laden und erneut versuchen.")
+    added = skipped = 0
+    for cat in cats:
+        samples = SAMPLE_STORIES.get(cat.get("slug"), [])
+        stories = cat.get("stories") if isinstance(cat.get("stories"), list) else []
+        titles = {str(s.get("title", "")).strip() for s in stories}
+        for s in samples:
+            if s["title"] in titles:
+                skipped += 1
+            else:
+                stories.append(s)
+                added += 1
+        cat["stories"] = stories
+    if added:
+        now = datetime.now(timezone.utc).isoformat()
+        await db.content_history.insert_one({**old, "archived_at": now})
+        await db.site_content.update_one({"key": "portfolio"}, {"$set": {"data.categories": cats, "updated_at": now}})
+    return {"added": added, "skipped": skipped}
+
 
 
 @api_router.post("/contact", response_model=ContactOut)
