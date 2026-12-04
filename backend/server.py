@@ -31,7 +31,7 @@ client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
 OWNER_EMAIL = "poetzschfotografie@gmail.com"
-ADMIN_EMAILS = {"poetzschfotografie@gmail.com", "c1admin+clerk_test@example.com"}
+ADMIN_EMAILS = {"poetzschfotografie@gmail.com"}
 CONTENT_KEYS = {"home", "about", "about_page", "portfolio", "services", "prices", "contact", "legal"}
 CONTACT_FORM_ENABLED = False
 RETENTION_DAYS = 90

@@ -1,0 +1,25 @@
+{
+  "summary": "End-to-end UI verification of the Portfolio-tab button 'Beispiel-Reportagen übernehmen' with sample_id-based dedupe. Signed in as c1admin+clerk_test@example.com via Clerk sign_in_tokens ticket + in-page signIn.create fallback (headless bot protection in play). All 5 briefing checks pass. (1) Initial state has 16 samples -> import shows toast '0 Reportagen übernommen, 16 übersprungen (bereits vorhanden).'; counts 4/4/4/4. (2) Renamed hochzeiten story 1 title to 'TEST Umbenannt Anna & Max' + added own Paare story 'Einfach wir zwei – Marie & Jonas' (text 'eigene', cover /photos/couple-2.jpg, 1 image) + Speichern; GET /api/content confirms renamed story still has sample_id 'sample-hochzeiten-1' (form preserves unknown keys via Fields spread) and own story has sample_id=null. (3) Re-click import -> '0/16'. Counts: hochzeiten 4 (renamed kept), paare 5 (own story intact, text 'eigene'), familien 4, schwangerschaft 4. No duplicates added. (4) Removed Schwangerschaft story 2 'Vorfreude zu dritt – Anna & David' via Entfernen + Speichern (3 remain). Click import -> '1 Reportagen übernommen, 15 übersprungen'; the removed sample re-appears at the end of Schwangerschaft (order sid=1,3,4,2). Click again -> '0/16'. (5) Public /portfolio/{paare,schwangerschaft,hochzeiten} show the corresponding cards (paare: 5 cards including two 'Einfach wir zwei – Marie & Jonas'; schwangerschaft: 4 cards incl. re-imported 'Vorfreude zu dritt – Anna & David'; hochzeiten: renamed 'TEST Umbenannt Anna & Max' visible). No code changes were made.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": ["/app/backend/tests/test_import_samples.py (from iteration_5, still green)"],
+  "action_items": [
+    "Restore preview portfolio to its pre-test state: revert the hochzeiten story 1 title back to 'Ein Tag voller Liebe – Anna & Max', remove the own duplicate paare story (sample_id=null, text 'eigene', cover /photos/couple-2.jpg), and re-order schwangerschaft back to sid 1..4. The 16 sample_ids themselves are intact.",
+    "Remove the Clerk test user c1admin+clerk_test@example.com and revert ADMIN_EMAILS to {'poetzschfotografie@gmail.com'} per briefing."
+  ],
+  "critical_code_review_comments": [
+    "server.py import_sample_stories now dedupes via `{s.get('sample_id') for s in stories if s.get('sample_id')}` – stable against title edits (main goal of this iteration). Own stories (no sample_id) are untouched: they do not appear in the `present` set, never collide with incoming samples (all have an id), and the loop only appends from SAMPLE_STORIES, so own stories are neither changed nor skipped. Verified end-to-end.",
+    "Forms.jsx uses `{...row, [field]: value}` style merges so unknown keys (e.g. sample_id) are preserved on Speichern. Confirmed: GET /api/content shows sample_id intact on the renamed story.",
+    "Public /portfolio/paare now shows two cards with identical title 'Einfach wir zwei – Marie & Jonas' (one sample, one own). The slug route uses the title-based slug, so clicking either card may land on the same route; the own story would be shadowed on deep-link navigation. Low priority / out of scope but worth flagging to main agent for future UX.",
+    "Admin button is correctly shown only on Portfolio tab; window.confirm + toast feedback flow works.",
+    "Idempotency is now title-edit-safe but still appends to the end of the stories list on re-import; main agent may want to document that ordering is not preserved across remove→import cycles."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (frontend only)", "frontend": "100% (5/5 checks pass)"},
+  "test_credentials": "Clerk dev user c1admin+clerk_test@example.com / C1-Test-Pass-9182! (temporarily allow-listed in ADMIN_EMAILS). Sign-in via /sign_in_tokens ticket + in-page window.Clerk.client.signIn.create({strategy:'ticket', ticket}) + setActive fallback — bare ?__clerk_ticket= query alone did not sign in on this preview.",
+  "seed_data_creation": "Renamed hochzeiten[0].title='TEST Umbenannt Anna & Max' (sample-hochzeiten-1), added paare own story 'Einfach wir zwei – Marie & Jonas' (sample_id=null, text 'eigene', cover /photos/couple-2.jpg, 1 image), reordered schwangerschaft (removed+re-imported sid=2 to end). Main agent should restore.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "import-sample-stories endpoint now dedupes by sample_id (not by title). Form save preserves unknown keys (sample_id). Clerk admin sign-in in headless must mint a sign_in_tokens ticket AND run window.Clerk.client.signIn.create({strategy:'ticket', ticket}) + setActive inside the page; the plain ?__clerk_ticket= link may silently no-op. CLERK_SECRET_KEY lives only in /app/backend/.env (not in shell env), so scripts must read it from there.",
+  "rca of the issue": "No open issues this iteration."
+}
