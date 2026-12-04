@@ -13,7 +13,8 @@
   --pad: clamp(20px, 5vw, 72px);
 }
 
-html { background: var(--char); }
+html { background: var(--char); overflow-x: hidden; }
+.site { overflow-x: clip; max-width: 100vw; }
 body { margin: 0; background: var(--ivory); color: var(--char); font: 300 16px/1.8 var(--sans); letter-spacing: 0.015em; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 ::selection { background: var(--sand); color: var(--char); }
 .site button { font-family: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
@@ -226,7 +227,7 @@ em { font-family: var(--ital); font-style: italic; text-transform: none; letter-
 .footer-word span { font-family: var(--serif); font-size: clamp(1.5rem, 6.6vw, 8rem); line-height: 1; letter-spacing: 0.04em; color: transparent; -webkit-text-stroke: 1px var(--sand); white-space: nowrap; }
 .footer-word svg { flex: 0 0 auto; width: clamp(32px, 6vw, 90px); height: auto; }
 .footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem; padding-top: 28px; border-top: 1px solid rgba(248, 245, 240, 0.16); font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: #d6ccc1; }
-.footer-legal { display: flex; gap: 1.6rem; }
+.footer-legal { display: flex; flex-wrap: wrap; gap: 0.8rem 1.6rem; }
 .footer-legal button { font-size: inherit; letter-spacing: inherit; text-transform: inherit; }
 .footer-legal button:hover, .footer-row a:hover { color: var(--ivory); }
 .legal { position: fixed; inset: 0; z-index: 85; background: var(--ivory); color: var(--char); overflow: auto; display: flex; align-items: center; }
