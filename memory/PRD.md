@@ -15,7 +15,8 @@
 ## Implemented
 - 2026 earlier: site, portfolio pages, Leistungen, legal texts, privacy changes, A1 admin (home slogan/button, prices, legal).
 - 2026-12-04: Sign-up fix (/admin/sign-up route + link). Published.
-- 2026-12-04: C1 Fundament – all texts of all pages + image paths editable in admin (7 tabs). Tested (iteration_2: 100%). Preview only, not yet published.
+- 2026-12-04: C1 Fundament – all texts of all pages + image paths editable in admin (7 tabs). Tested (iteration_2: 100%).
+- 2026-12-04: C1 additions – required-field validation (all text/image fields except opts.optional; error toast + red field), per-field/list "Original" reset, "Ganzen Bereich zurücksetzen". Tested (iteration_3: 100%). Published.
 
 ## Roadmap (approved order, estimates)
 - C2 Bildspeicher IONOS Frankfurt (10–15 credits) – needs bucket, access key/secret via secure secrets card, AVV
@@ -26,5 +27,5 @@
 - C7 Sicherung Export/Import (3–5)
 
 ## Open review notes
-- Empty required fields can be saved (e.g. empty slogan) – no validation yet.
-- No "reset to default" button.
+- Reset-all uses browser confirm dialog (not styled).
+- Admin save errors show generic message only.
