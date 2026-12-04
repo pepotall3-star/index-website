@@ -39,6 +39,7 @@ function App() {
             <Route path="/portfolio/:slug" element={<PortfolioCategory />} />
             <Route path="/leistungen" element={<Leistungen />} />
             <Route path="/admin" element={<Admin />} />
+            <Route path="/admin/sign-up/*" element={<Admin mode="signup" />} />
             <Route path="*" element={<Home />} />
           </Routes>
         </main>

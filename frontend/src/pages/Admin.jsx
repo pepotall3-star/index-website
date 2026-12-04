@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
-import { Show, SignIn, SignOutButton, useAuth } from "@clerk/react";
+import { Show, SignIn, SignUp, SignOutButton, useAuth } from "@clerk/react";
 import ClerkAuthProvider from "@/components/auth/ClerkAuthProvider";
 import { HOME_DEFAULTS, LEGAL_DEFAULTS, PRICES_DEFAULTS } from "@/site/defaults";
 import { HomeForm, LegalForm, PricesForm } from "@/admin/Forms";
@@ -59,7 +59,7 @@ const Panel = () => {
   );
 };
 
-export default function Admin() {
+export default function Admin({ mode }) {
   useEffect(() => { document.title = "Admin – poetryofmoments"; }, []);
   return (
     <ClerkAuthProvider>
@@ -68,7 +68,9 @@ export default function Admin() {
           <h1>Admin-Bereich</h1>
           <Show when="signed-in"><SignOutButton><button className="text-btn" data-testid="admin-signout">Abmelden</button></SignOutButton></Show>
         </div>
-        <Show when="signed-out"><div className="adm-signin"><SignIn routing="hash" /></div></Show>
+        <Show when="signed-out"><div className="adm-signin">{mode === "signup"
+          ? <SignUp routing="path" path="/admin/sign-up" signInUrl="/admin" />
+          : <SignIn routing="hash" signUpUrl="/admin/sign-up" withSignUp />}</div></Show>
         <Show when="signed-in"><Panel /></Show>
       </section>
     </ClerkAuthProvider>
