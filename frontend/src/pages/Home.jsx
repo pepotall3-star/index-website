@@ -1,4 +1,4 @@
-import { Hero } from "../site/Hero";
+import { HeroArch } from "../site/HeroArch";
 import { Intro } from "../site/Intro";
 import { PortfolioTeaser, ServicesTeaser } from "../site/Teasers";
 import { About } from "../site/About";
@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <>
       <SideIndex />
-      <Hero />
+      <HeroArch />
       <Intro />
       <PortfolioTeaser />
       <ServicesTeaser />
