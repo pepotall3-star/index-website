@@ -2,59 +2,60 @@ import { motion } from "framer-motion";
 import { MaskLines, Reveal } from "../site/Motion";
 import { EASE } from "../site/content";
 import { useGo } from "../site/nav";
-import { CLOSING_IMGS, GALLERY_BG, STEPS, WEDDING_IMGS } from "./data";
-import { useContent } from "../site/useContent";
-import { PRICES_DEFAULTS } from "../site/defaults";
+import { CLOSING_IMGS, GALLERY_BG, WEDDING_IMGS } from "./data";
+import { list, useContent } from "../site/useContent";
 
 export const Experience = () => {
-  const { packages } = useContent("prices", PRICES_DEFAULTS);
+  const { packages } = useContent("prices");
+  const t = useContent("services");
   return (
   <section id="experience" className="sv-exp sec-ivory" data-testid="services-experience">
     <div className="wrap">
       <div className="exp-head">
-        <MaskLines as="h2" className="caps-title" lines={["The Experience"]} testId="experience-title" />
-        <Reveal delay={0.1}><p className="ch-verse">Findet das Shooting, das zu euch und euren Momenten passt.</p></Reveal>
+        <MaskLines as="h2" className="caps-title" lines={[t.exp_title]} testId="experience-title" />
+        <Reveal delay={0.1}><p className="ch-verse">{t.exp_sub}</p></Reveal>
       </div>
       <div className="pkg-grid">
-        {(Array.isArray(packages) ? packages : []).map(({ dur, price, images: n }, i) => (
+        {list(packages).map(({ dur, price, images: n }, i) => (
           <motion.div key={`${dur}-${i}`} className="pkg" data-testid={`package-${i}`}
             initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 1, ease: EASE, delay: (i % 3) * 0.08 }}>
             <span className="pkg-num">0{i + 1}</span>
             <span className="pkg-dur">{dur}</span>
             <span className="pkg-price" data-testid={`package-${i}-price`}>{price}</span>
-            <span className="pkg-imgs"><b>{n}</b> professionell bearbeitete Bilder</span>
+            <span className="pkg-imgs"><b>{n}</b> {t.pkg_label}</span>
           </motion.div>
         ))}
       </div>
-      <Reveal><p className="pkg-note">Gilt für Paar-, Familien- und Schwangerschaftsshootings. Inklusive persönlicher Vorbereitung, Bildbearbeitung, privater Online-Galerie und 15 km Anfahrt.</p></Reveal>
+      <Reveal><p className="pkg-note">{t.pkg_note}</p></Reveal>
     </div>
   </section>
   );
 };
 
 export const CompleteGallery = () => {
-  const { extras } = useContent("prices", PRICES_DEFAULTS);
+  const { extras } = useContent("prices");
+  const t = useContent("services");
   return (
   <section className="sv-gal" data-testid="services-gallery">
     <div className="sv-gal-bg" style={{ backgroundImage: `url(${GALLERY_BG})` }} aria-hidden="true" />
     <div className="wrap sv-gal-in">
       <div>
-        <MaskLines as="h2" className="caps-title" lines={["Your Complete", "Gallery"]} testId="gallery-title" />
+        <MaskLines as="h2" className="caps-title" lines={[t.gal_title_1, t.gal_title_2]} testId="gallery-title" />
         <Reveal delay={0.1}>
-          <p className="ch-verse">Weil manche Erinnerungen einfach alle bleiben sollen.</p>
-          <p className="sv-gal-text">Ihr möchtet noch mehr eurer besonderen Momente behalten? Dann könnt ihr eure persönliche Galerie ganz einfach erweitern.</p>
+          <p className="ch-verse">{t.gal_sub}</p>
+          <p className="sv-gal-text">{t.gal_text}</p>
         </Reveal>
       </div>
       <Reveal delay={0.15} className="extras">
-        {(Array.isArray(extras) ? extras : []).map(({ count: n, price }, i) => (
+        {list(extras).map(({ count: n, price }, i) => (
           <div key={`${n}-${i}`} className="extra" data-testid={`extra-${i}`}>
             <span className="extra-n">+{n}</span>
-            <span className="extra-label">zusätzliche professionell bearbeitete Bilder</span>
+            <span className="extra-label">{t.extra_label}</span>
             <span className="extra-price">{price}</span>
           </div>
         ))}
-        <p className="extra-note">Zusätzlich zu den Bildern, die in eurem gebuchten Shootingpaket enthalten sind.</p>
+        <p className="extra-note">{t.extra_note}</p>
       </Reveal>
     </div>
   </section>
@@ -63,26 +64,27 @@ export const CompleteGallery = () => {
 
 export const Wedding = () => {
   const go = useGo();
-  const prices = useContent("prices", PRICES_DEFAULTS);
+  const prices = useContent("prices");
+  const t = useContent("services");
   return (
     <section className="offer-sec tone-hochzeit" data-testid="services-wedding">
       <span className="offer-numeral" aria-hidden="true">I</span>
       <div className="wrap wed-layout">
         <div className="offer-copy">
-          <Reveal><span className="eyebrow">Nr. I · Hochzeitsfotografie</span></Reveal>
-          <MaskLines as="h3" className="offer-title" lines={["Your Wedding Story"]} testId="wedding-title" />
+          <Reveal><span className="eyebrow">{t.wed_eyebrow}</span></Reveal>
+          <MaskLines as="h3" className="offer-title" lines={[t.wed_heading]} testId="wedding-title" />
           <Reveal delay={0.1}>
-            <p className="ch-verse">Einer der schönsten Tage eures Lebens. Für immer in Bildern.</p>
-            <p className="offer-text">Euer Hochzeitstag ist voller einzigartiger Augenblicke. Das nervöse Lächeln vor dem Ja-Wort, die Freudentränen, die Umarmungen und das gemeinsame Lachen. Wir möchten nicht nur zeigen, wie euer Tag aussah, sondern auch, wie er sich angefühlt hat.</p>
-            <p className="offer-text">Als Fotografenpaar begleiten wir Hochzeiten mit viel Herz, einem Blick für echte Emotionen und Liebe zum Detail.</p>
+            <p className="ch-verse">{t.wed_sub}</p>
+            <p className="offer-text">{t.wed_text_1}</p>
+            {t.wed_text_2 && <p className="offer-text">{t.wed_text_2}</p>}
           </Reveal>
           <Reveal delay={0.15} className="wed-price-box">
             <div className="wed-price-row">
               <div>
-                <span className="wed-from">Hochzeitsbegleitungen</span>
+                <span className="wed-from">{t.wed_label}</span>
                 <span className="wed-price" data-testid="wedding-price">{prices.wedding_price}</span>
               </div>
-              <button className="btn btn-dark" onClick={() => go("/#kontakt")} data-testid="wedding-inquiry-button"><span>Hochzeit anfragen</span></button>
+              <button className="btn btn-dark" onClick={() => go("/#kontakt")} data-testid="wedding-inquiry-button"><span>{t.wed_button}</span></button>
             </div>
             <p className="wed-note">{prices.wedding_note}</p>
           </Reveal>
@@ -101,28 +103,35 @@ export const Wedding = () => {
   );
 };
 
-export const Process = () => (
+export const Process = () => {
+  const t = useContent("services");
+  return (
   <section className="sv-proc sec-ivory" data-testid="services-process">
     <div className="wrap">
-      <Reveal><span className="eyebrow">Ablauf</span></Reveal>
-      <MaskLines as="h2" className="sec-title" lines={["So läuft", <em key="e">euer Shooting ab.</em>]} />
+      <Reveal><span className="eyebrow">{t.proc_eyebrow}</span></Reveal>
+      <MaskLines as="h2" className="sec-title" lines={[t.proc_title_1, <em key="e">{t.proc_title_2}</em>]} />
       <ol className="steps">
-        {STEPS.map(([n, t, d], i) => (
+        {list(t.steps).map(({ title, text }, i) => {
+          const n = String(i + 1).padStart(2, "0");
+          return (
           <motion.li key={n} className="step" data-testid={`step-${n}`}
             initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 1, ease: EASE, delay: i * 0.12 }}>
             <span className="step-n">{n}</span>
-            <h3>{t}</h3>
-            <p>{d}</p>
+            <h3>{title}</h3>
+            <p>{text}</p>
           </motion.li>
-        ))}
+          );
+        })}
       </ol>
     </div>
   </section>
-);
+  );
+};
 
 export const Closing = () => {
   const go = useGo();
+  const t = useContent("services");
   return (
     <section className="sv-close sec-beige" data-testid="services-closing">
       <div className="close-imgs">
@@ -133,10 +142,10 @@ export const Closing = () => {
         ))}
       </div>
       <div className="wrap close-copy">
-        <MaskLines as="h2" className="sec-title close-title" lines={["Lasst uns eure", <em key="e">Geschichte erzählen.</em>]} testId="closing-title" />
+        <MaskLines as="h2" className="sec-title close-title" lines={[t.close_title_1, <em key="e">{t.close_title_2}</em>]} testId="closing-title" />
         <Reveal delay={0.1}>
-          <p className="muted">Ihr habt eine Idee, einen besonderen Anlass oder möchtet einfach Erinnerungen schaffen, die bleiben? Wir freuen uns darauf, euch kennenzulernen.</p>
-          <button className="btn btn-dark" onClick={() => go("/#kontakt")} data-testid="closing-inquiry-button"><span>Jetzt unverbindlich anfragen</span></button>
+          <p className="muted">{t.close_text}</p>
+          <button className="btn btn-dark" onClick={() => go("/#kontakt")} data-testid="closing-inquiry-button"><span>{t.close_button}</span></button>
         </Reveal>
       </div>
     </section>

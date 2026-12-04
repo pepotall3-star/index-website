@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { LogoMark } from "./Logo";
-import { EASE, EMAIL, INSTAGRAM } from "./content";
+import { EASE } from "./content";
 import { useGo } from "./nav";
 import { useContent } from "./useContent";
-import { LEGAL_DEFAULTS, parseLegal } from "./defaults";
+import { parseLegal } from "./defaults";
 
 const Line = ({ text }) => {
   if (Array.isArray(text)) return <ul>{text.map((t) => <li key={t}>{t}</li>)}</ul>;
@@ -17,7 +17,7 @@ const Line = ({ text }) => {
 };
 
 const LegalBody = ({ title }) => {
-  const legal = useContent("legal", LEGAL_DEFAULTS);
+  const legal = useContent("legal");
   const sections = parseLegal(title === "Impressum" ? legal.impressum : legal.datenschutz);
   if (!sections.length) {
     return <p className="muted">[Platzhalter] Hier kommt eure Datenschutzerklärung hin.</p>;
@@ -55,19 +55,20 @@ const Legal = ({ title, onClose }) => {
 export const Footer = () => {
   const [legal, setLegal] = useState(null);
   const go = useGo();
+  const t = useContent("contact");
   const year = new Date().getFullYear();
   return (
     <footer className="footer sec-dark" data-testid="footer">
       <div className="wrap">
         <div className="footer-top">
-          <p className="ital footer-slogan">The beauty of your story.</p>
-          <button className="btn btn-light" onClick={() => go("/#kontakt")} data-testid="footer-inquiry-button"><span>Termin anfragen</span></button>
+          <p className="ital footer-slogan">{t.footer_slogan}</p>
+          <button className="btn btn-light" onClick={() => go("/#kontakt")} data-testid="footer-inquiry-button"><span>{t.footer_button}</span></button>
         </div>
         <div className="footer-word" aria-hidden="true"><LogoMark size={64} /><span>poetryofmoments</span></div>
         <div className="footer-row">
           <span>© {year} poetryofmoments · Dresden</span>
-          <a href={`mailto:${EMAIL}`} data-testid="footer-email-link">{EMAIL}</a>
-          <span>{INSTAGRAM}</span>
+          <a href={`mailto:${t.email}`} data-testid="footer-email-link">{t.email}</a>
+          <span>{t.instagram}</span>
           <div className="footer-legal">
             <button onClick={() => go("/portfolio")} data-testid="footer-portfolio-link">Portfolio</button>
             <button onClick={() => go("/leistungen")} data-testid="footer-services-link">Preise &amp; Leistungen</button>

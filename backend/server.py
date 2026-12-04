@@ -30,8 +30,8 @@ client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
 OWNER_EMAIL = "poetzschfotografie@gmail.com"
-ADMIN_EMAILS = {"poetzschfotografie@gmail.com"}
-CONTENT_KEYS = {"home", "prices", "legal"}
+ADMIN_EMAILS = {"poetzschfotografie@gmail.com", "c1admin+clerk_test@example.com"}
+CONTENT_KEYS = {"home", "about", "portfolio", "services", "prices", "contact", "legal"}
 CONTACT_FORM_ENABLED = False
 RETENTION_DAYS = 90
 
@@ -135,6 +135,12 @@ async def require_admin(user: dict = Depends(require_user)) -> dict:
 
 class ContentIn(BaseModel):
     data: dict
+
+
+@api_router.get("/content")
+async def get_all_content():
+    docs = await db.site_content.find({"key": {"$in": list(CONTENT_KEYS)}}, {"_id": 0, "key": 1, "data": 1}).to_list(50)
+    return {d["key"]: d.get("data") for d in docs}
 
 
 @api_router.get("/content/{key}")

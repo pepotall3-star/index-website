@@ -1,14 +1,16 @@
 import { MaskLines, Reveal } from "./Motion";
 import { CHAPTERS } from "./content";
 import { useGo } from "./nav";
+import { useContent } from "./useContent";
 
 export const Intro = () => {
   const go = useGo();
+  const t = useContent("home");
   return (
   <section className="intro sec-ivory" data-testid="intro-section">
     <div className="wrap intro-grid">
       <Reveal className="intro-side">
-        <span className="eyebrow">Prolog</span>
+        <span className="eyebrow">{t.intro_eyebrow}</span>
         <ul className="intro-index">
           {CHAPTERS.map((c) => (
             <li key={c.id}>
@@ -21,9 +23,9 @@ export const Intro = () => {
       </Reveal>
       <div className="intro-main">
         <MaskLines as="p" className="intro-verse" testId="intro-verse"
-          lines={["Zwischen zwei Atemzügen", "liegt oft das Schönste.", <em key="e">Wir sind da, um es zu finden.</em>]} />
+          lines={[t.intro_verse_1, t.intro_verse_2, <em key="e">{t.intro_verse_3}</em>]} />
         <Reveal delay={0.2}>
-          <p className="intro-sub">Fotografie für Liebe, Familie und Erinnerungen, die ihr euer Leben lang wieder anschauen werdet.</p>
+          <p className="intro-sub">{t.intro_sub}</p>
         </Reveal>
       </div>
     </div>

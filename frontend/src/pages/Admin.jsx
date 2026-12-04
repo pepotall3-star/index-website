@@ -4,12 +4,12 @@ import axios from "axios";
 import { toast } from "sonner";
 import { Show, SignIn, SignUp, SignOutButton, useAuth } from "@clerk/react";
 import ClerkAuthProvider from "@/components/auth/ClerkAuthProvider";
-import { HOME_DEFAULTS, LEGAL_DEFAULTS, PRICES_DEFAULTS } from "@/site/defaults";
-import { HomeForm, LegalForm, PricesForm } from "@/admin/Forms";
+import { ALL_DEFAULTS as DEFAULTS } from "@/site/defaults";
+import { invalidateContent } from "@/site/useContent";
+import { ContentForm } from "@/admin/Forms";
+import { SCHEMA, TABS } from "@/admin/schema";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
-const DEFAULTS = { home: HOME_DEFAULTS, prices: PRICES_DEFAULTS, legal: LEGAL_DEFAULTS };
-const TABS = [["home", "Startseite"], ["prices", "Preise"], ["legal", "Rechtstexte"]];
 
 const Panel = () => {
   const { getToken } = useAuth();
@@ -22,9 +22,9 @@ const Panel = () => {
       const headers = { Authorization: `Bearer ${await getToken()}` };
       try { await axios.get(`${API}/admin/me`, { headers }); } catch (e) { setState(e?.response?.status === 403 ? "denied" : "error"); return; }
       const loaded = {};
+      const { data: saved } = await axios.get(`${API}/content`);
       for (const [key] of TABS) {
-        const r = await axios.get(`${API}/content/${key}`);
-        if (r.data?.data) loaded[key] = { ...DEFAULTS[key], ...r.data.data };
+        if (saved?.[key]) loaded[key] = { ...DEFAULTS[key], ...saved[key] };
         else {
           loaded[key] = DEFAULTS[key];
           await axios.put(`${API}/admin/content/${key}`, { data: DEFAULTS[key] }, { headers });
@@ -40,6 +40,7 @@ const Panel = () => {
     try {
       await axios.put(`${API}/admin/content/${key}`, { data: value }, { headers: { Authorization: `Bearer ${await getToken()}` } });
       setData((d) => ({ ...d, [key]: value }));
+      invalidateContent();
       toast.success("Gespeichert. Die Änderung ist jetzt auf der Website sichtbar.");
     } catch {
       toast.error("Speichern fehlgeschlagen. Bitte erneut versuchen.");
@@ -49,13 +50,12 @@ const Panel = () => {
   if (state === "loading") return <p className="adm-note">Wird geladen …</p>;
   if (state === "denied") return <p className="adm-note" data-testid="admin-denied">Dieses Konto hat keinen Zugang zum Admin-Bereich.</p>;
   if (state === "error") return <p className="adm-note">Fehler beim Laden. Bitte Seite neu laden.</p>;
-  const Form = { home: HomeForm, prices: PricesForm, legal: LegalForm }[tab];
   return (
     <>
       <nav className="adm-tabs">
         {TABS.map(([k, l]) => <button key={k} className={tab === k ? "on" : ""} onClick={() => setTab(k)} data-testid={`admin-tab-${k}`}>{l}</button>)}
       </nav>
-      <Form key={tab} value={data[tab]} onSave={(v) => save(tab, v)} />
+      <ContentForm key={tab} name={tab} fields={SCHEMA[tab]} value={data[tab]} onSave={(v) => save(tab, v)} />
     </>
   );
 };

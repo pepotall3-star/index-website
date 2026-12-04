@@ -3,7 +3,8 @@ import axios from "axios";
 import { toast } from "sonner";
 import { AnimatePresence, motion } from "framer-motion";
 import { MaskLines, Reveal } from "./Motion";
-import { EASE, EMAIL, INSTAGRAM, SHOOTING_TYPES, CONTACT_FORM_ENABLED } from "./content";
+import { EASE, SHOOTING_TYPES, CONTACT_FORM_ENABLED } from "./content";
+import { useContent } from "./useContent";
 
 const API = process.env.REACT_APP_BACKEND_URL;
 
@@ -50,31 +51,32 @@ const ContactForm = ({ onSent }) => {
   );
 };
 
-const MailCta = () => (
+const MailCta = ({ t }) => (
   <div className="mail-cta" data-testid="contact-mail-cta">
-    <p>Schreibt uns einfach eine E-Mail mit ein paar Zeilen zu euch: Art des Shootings, Wunschdatum und eure Geschichte.</p>
-    <a className="btn btn-dark" href={`mailto:${EMAIL}?subject=${encodeURIComponent("Anfrage über die Website")}`} data-testid="contact-mail-button">
-      <span>E-Mail schreiben</span>
+    <p>{t.mail_text}</p>
+    <a className="btn btn-dark" href={`mailto:${t.email}?subject=${encodeURIComponent("Anfrage über die Website")}`} data-testid="contact-mail-button">
+      <span>{t.mail_button}</span>
     </a>
   </div>
 );
 
 export const Contact = () => {
   const [sent, setSent] = useState(false);
+  const t = useContent("contact");
   return (
     <section id="kontakt" className="contact sec-beige" data-testid="contact-section">
       <div className="wrap">
-        <Reveal><span className="eyebrow">Kontakt</span></Reveal>
-        <MaskLines as="h2" className="contact-title" testId="contact-title" lines={["Erzählt uns", <em key="e">eure Geschichte.</em>]} />
+        <Reveal><span className="eyebrow">{t.eyebrow}</span></Reveal>
+        <MaskLines as="h2" className="contact-title" testId="contact-title" lines={[t.title_1, <em key="e">{t.title_2}</em>]} />
         <div className="contact-grid">
           <Reveal className="contact-aside">
-            <p className="ch-verse">Jede Geschichte beginnt mit einem ersten Satz.</p>
-            <p className="muted">Erzählt uns ein wenig von eurem Tag, eurer Familie oder euren Plänen. Wir antworten persönlich, in der Regel innerhalb von zwei Tagen.</p>
-            <a className="contact-mail" href={`mailto:${EMAIL}`} data-testid="contact-email-link">{EMAIL}</a>
-            <span className="muted contact-ig" data-testid="contact-instagram">{INSTAGRAM}</span>
+            <p className="ch-verse">{t.verse}</p>
+            <p className="muted">{t.text}</p>
+            <a className="contact-mail" href={`mailto:${t.email}`} data-testid="contact-email-link">{t.email}</a>
+            <span className="muted contact-ig" data-testid="contact-instagram">{t.instagram}</span>
           </Reveal>
           <Reveal delay={0.15}>
-            {!CONTACT_FORM_ENABLED ? <MailCta /> : (
+            {!CONTACT_FORM_ENABLED ? <MailCta t={t} /> : (
             <AnimatePresence initial={false}>
               {sent ? (
                 <motion.div key="t" className="thanks" data-testid="contact-success-message"

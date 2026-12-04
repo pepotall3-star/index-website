@@ -6,7 +6,7 @@ import { MaskLines, Reveal } from "../site/Motion";
 import { Lightbox } from "../site/Lightbox";
 import { EASE } from "../site/content";
 import { useGo, usePageMeta } from "../site/nav";
-import { findCategory, nextCategory } from "../portfolio/data";
+import { list, useContent } from "../site/useContent";
 
 const Hero = ({ c, go }) => {
   const ref = useRef(null);
@@ -43,21 +43,19 @@ const Placeholder = ({ i }) => (
 const Masonry = ({ c, onOpen }) => (
   <section className="gal-body sec-ivory" data-testid="gallery-grid">
     <div className="wrap gal-masonry">
-      {c.images.map((img, i) => (
-        <motion.button key={img.src} className="gal-item" onClick={() => onOpen(i)} data-testid={`gallery-image-${i}`} aria-label={`${img.alt} vergrößern`}
+      {list(c.images).map((img, i) => (
+        <motion.button key={`${img.src}-${i}`} className="gal-item" onClick={() => onOpen(i)} data-testid={`gallery-image-${i}`} aria-label={`${img.alt} vergrößern`}
           initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 1.1, ease: EASE, delay: (i % 3) * 0.08 }}>
           <img src={img.src} alt={img.alt} loading="lazy" decoding="async" />
         </motion.button>
       ))}
-      {Array.from({ length: c.placeholders }, (_, i) => <Placeholder key={i} i={i} />)}
+      {Array.from({ length: Number(c.placeholders) || 0 }, (_, i) => <Placeholder key={i} i={i} />)}
     </div>
   </section>
 );
 
-const NextAndContact = ({ c, go }) => {
-  const n = nextCategory(c.slug);
-  return (
+const NextAndContact = ({ n, t, go }) => (
     <>
       <section className="gal-next sec-beige" data-testid="gallery-next">
         <a href={`/portfolio/${n.slug}`} className="wrap gal-next-in" data-testid="gallery-next-link" onClick={(e) => { e.preventDefault(); go(`/portfolio/${n.slug}`); }}>
@@ -71,31 +69,33 @@ const NextAndContact = ({ c, go }) => {
       </section>
       <section className="gal-contact sec-dark" data-testid="gallery-contact">
         <div className="wrap">
-          <MaskLines as="h2" className="sec-title" lines={["Eure Geschichte", <em key="e">wartet darauf, erzählt zu werden.</em>]} />
+          <MaskLines as="h2" className="sec-title" lines={[t.gallery_title_1, <em key="e">{t.gallery_title_2}</em>]} />
           <Reveal delay={0.1}>
-            <button className="btn btn-light" onClick={() => go("/#kontakt")} data-testid="gallery-inquiry-button"><span>Euer Shooting anfragen</span></button>
+            <button className="btn btn-light" onClick={() => go("/#kontakt")} data-testid="gallery-inquiry-button"><span>{t.gallery_button}</span></button>
           </Reveal>
         </div>
       </section>
     </>
-  );
-};
+);
 
 export default function PortfolioCategory() {
   const { slug } = useParams();
-  const c = findCategory(slug);
+  const t = useContent("portfolio");
+  const cats = list(t.categories);
+  const idx = cats.findIndex((x) => x.slug === slug);
+  const c = cats[idx];
   const go = useGo();
   usePageMeta(c?.title ?? "Portfolio – poetryofmoments", c?.description);
   const [lb, setLb] = useState(null);
   const close = useCallback(() => setLb(null), []);
   const step = useCallback((d) => setLb((s) => s && ({ ...s, index: (s.index + d + s.chapter.images.length) % s.chapter.images.length })), []);
   if (!c) return <Navigate to="/portfolio" replace />;
-  const chapter = { title: c.heading, images: c.images.map((im) => im.src) };
+  const chapter = { title: c.heading, images: list(c.images).map((im) => im.src) };
   return (
     <div key={c.slug}>
       <Hero c={c} go={go} />
       <Masonry c={c} onOpen={(index) => setLb({ chapter, index })} />
-      <NextAndContact c={c} go={go} />
+      <NextAndContact n={cats[(idx + 1) % cats.length]} t={t} go={go} />
       <Lightbox state={lb} onClose={close} onStep={step} />
     </div>
   );

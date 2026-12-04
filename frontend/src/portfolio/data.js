@@ -47,6 +47,3 @@ export const CATEGORIES = [
     description: "Schwangerschaftsfotografie aus Dresden: Vorfreude, Liebe und das Wunder des Lebens, festgehalten vom Fotografenpaar poetryofmoments.",
   },
 ];
-
-export const findCategory = (slug) => CATEGORIES.find((c) => c.slug === slug);
-export const nextCategory = (slug) => CATEGORIES[(CATEGORIES.findIndex((c) => c.slug === slug) + 1) % CATEGORIES.length];

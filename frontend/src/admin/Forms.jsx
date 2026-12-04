@@ -1,67 +1,73 @@
 import { useState } from "react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 
-const F = ({ label, children, hint }) => (
-  <label className="adm-field"><span>{label}</span>{children}{hint && <small>{hint}</small>}</label>
-);
+const tid = (path) => `admin-field-${path.replace(/[^a-z0-9]+/gi, "-")}`;
 
-const SaveBar = ({ onClick }) => (
-  <button className="btn btn-dark adm-save" onClick={onClick} data-testid="admin-save-button"><span>Speichern</span></button>
-);
+const blank = (fields) => Object.fromEntries(fields.filter(([, , t]) => t !== "#").map(([f, , t]) => [f, t === "list" ? [] : ""]));
 
-export const HomeForm = ({ value, onSave }) => {
-  const [v, setV] = useState(value);
+const move = (arr, i, d) => {
+  const j = i + d;
+  if (j < 0 || j >= arr.length) return arr;
+  const next = [...arr];
+  [next[i], next[j]] = [next[j], next[i]];
+  return next;
+};
+
+const ListField = ({ label, opts, value, onChange, path }) => {
+  const rows = Array.isArray(value) ? value : [];
+  const set = (i, v) => onChange(rows.map((x, j) => (j === i ? v : x)));
   return (
-    <div className="adm-form">
-      <F label="Slogan unter dem Schriftzug"><input value={v.slogan} onChange={(e) => setV({ ...v, slogan: e.target.value })} data-testid="admin-home-slogan" /></F>
-      <F label="Button-Text"><input value={v.button} onChange={(e) => setV({ ...v, button: e.target.value })} data-testid="admin-home-button" /></F>
-      <SaveBar onClick={() => onSave(v)} />
-    </div>
+    <fieldset className="adm-list" data-testid={tid(path)}>
+      <legend>{label}</legend>
+      {rows.map((row, i) => (
+        <div className="adm-item" key={i}>
+          <div className="adm-item-head">
+            <b>{(opts.title && row?.[opts.title]) || `Eintrag ${i + 1}`}</b>
+            <span>
+              <button type="button" onClick={() => onChange(move(rows, i, -1))} aria-label="Nach oben" data-testid={`${tid(path)}-${i}-up`}><ChevronUp size={16} /></button>
+              <button type="button" onClick={() => onChange(move(rows, i, 1))} aria-label="Nach unten" data-testid={`${tid(path)}-${i}-down`}><ChevronDown size={16} /></button>
+              {!opts.fixed && <button type="button" className="adm-x" onClick={() => onChange(rows.filter((_, j) => j !== i))} data-testid={`${tid(path)}-${i}-remove`}>Entfernen</button>}
+            </span>
+          </div>
+          <Fields fields={opts.fields} value={row || {}} onChange={(v) => set(i, v)} path={`${path}-${i}`} />
+        </div>
+      ))}
+      {!opts.fixed && <button type="button" className="text-btn" onClick={() => onChange([...rows, blank(opts.fields)])} data-testid={`${tid(path)}-add`}>+ Eintrag hinzufügen</button>}
+    </fieldset>
   );
 };
 
-const Rows = ({ rows, cols, onChange, addRow, testId }) => (
-  <div className="adm-rows" data-testid={testId}>
-    {rows.map((r, i) => (
-      <div className="adm-row" key={i}>
-        {cols.map(([k, l]) => (
-          <input key={k} aria-label={l} placeholder={l} value={r[k]} data-testid={`${testId}-${i}-${k}`}
-            onChange={(e) => onChange(rows.map((x, j) => (j === i ? { ...x, [k]: e.target.value } : x)))} />
-        ))}
-        <button className="adm-x" onClick={() => onChange(rows.filter((_, j) => j !== i))} aria-label="Zeile entfernen">Entfernen</button>
-      </div>
-    ))}
-    <button className="text-btn" onClick={() => onChange([...rows, addRow])}>+ Zeile hinzufügen</button>
-  </div>
-);
-
-export const PricesForm = ({ value, onSave }) => {
-  const [v, setV] = useState(value);
-  const set = (k) => (x) => setV({ ...v, [k]: x });
+const Field = ({ def, value, onChange, path }) => {
+  const [f, label, type, opts = {}] = def;
+  if (type === "#") return <h2>{label}</h2>;
+  if (type === "list") return <ListField label={label} opts={opts} value={value} onChange={onChange} path={path} />;
+  const common = { value: value ?? "", onChange: (e) => onChange(type === "num" ? Number(e.target.value) : e.target.value), "data-testid": tid(path) };
   return (
-    <div className="adm-form">
-      <h2>The Experience – Pakete</h2>
-      <Rows rows={v.packages} cols={[["dur", "Dauer"], ["price", "Preis"], ["images", "Anzahl Bilder"]]} onChange={set("packages")} addRow={{ dur: "", price: "", images: "" }} testId="admin-packages" />
-      <h2>Your Complete Gallery – Zusatzoptionen</h2>
-      <Rows rows={v.extras} cols={[["count", "Zusätzliche Bilder"], ["price", "Preis"]]} onChange={set("extras")} addRow={{ count: "", price: "" }} testId="admin-extras" />
-      <h2>Hochzeit</h2>
-      <F label="Preis"><input value={v.wedding_price} onChange={(e) => set("wedding_price")(e.target.value)} data-testid="admin-wedding-price" /></F>
-      <F label="Hinweis"><textarea rows={3} value={v.wedding_note} onChange={(e) => set("wedding_note")(e.target.value)} /></F>
-      <h2>Anfahrt</h2>
-      <F label="Text bei „Anfahrt“"><textarea rows={3} value={v.travel} onChange={(e) => set("travel")(e.target.value)} /></F>
-      <SaveBar onClick={() => onSave(v)} />
-    </div>
+    <label className="adm-field">
+      <span>{label}</span>
+      {type === "area" ? <textarea rows={opts.rows || 3} {...common} />
+        : type === "img" ? (
+          <span className="adm-img">
+            {value && <img src={value} alt="" />}
+            <input {...common} placeholder="/photos/…" />
+          </span>
+        ) : <input type={type === "num" ? "number" : "text"} min={0} {...common} />}
+      {opts.hint && <small>{opts.hint}</small>}
+    </label>
   );
 };
 
-const HINT = "Absätze durch eine Leerzeile trennen. Erste Zeile eines Absatzes = Überschrift. Zeilen mit „- “ werden zu Aufzählungspunkten.";
+export const Fields = ({ fields, value, onChange, path }) => fields.map((def, i) => (
+  <Field key={`${def[0]}-${i}`} def={def} value={value[def[0]]} path={`${path}-${def[0]}`}
+    onChange={(v) => onChange({ ...value, [def[0]]: v })} />
+));
 
-export const LegalForm = ({ value, onSave }) => {
+export const ContentForm = ({ fields, value, onSave, name }) => {
   const [v, setV] = useState(value);
   return (
     <div className="adm-form">
-      <F label="Impressum" hint={HINT}><textarea rows={14} value={v.impressum} onChange={(e) => setV({ ...v, impressum: e.target.value })} data-testid="admin-impressum" /></F>
-      <F label="Datenschutzerklärung" hint={HINT}><textarea rows={22} value={v.datenschutz} onChange={(e) => setV({ ...v, datenschutz: e.target.value })} data-testid="admin-datenschutz" /></F>
-      <SaveBar onClick={() => onSave(v)} />
+      <Fields fields={fields} value={v} onChange={setV} path={name} />
+      <button className="btn btn-dark adm-save" onClick={() => onSave(v)} data-testid="admin-save-button"><span>Speichern</span></button>
     </div>
   );
 };
