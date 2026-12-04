@@ -10,7 +10,7 @@ const LEGAL_HINT = "Absätze durch eine Leerzeile trennen. Erste Zeile eines Abs
 export const SCHEMA = {
   home: [
     H("Titelbereich"), L("slogan", "Slogan unter dem Schriftzug"), L("button", "Button-Text"),
-    ["tiles", "Wechselnde Titelbilder (in dieser Reihenfolge)", "list", { fields: [["src", "Bild", "img"], L("alt", "Bildbeschreibung")] }],
+    ["tiles", "Wechselnde Titelbilder (in dieser Reihenfolge)", "list", { fields: [["src", "Bild", "img"], L("alt", "Bildbeschreibung"), ["label", "Bereichsname im Bild (optional)", "line", { optional: true }]] }],
     H("Prolog"), L("intro_eyebrow", "Kleine Überschrift"), L("intro_verse_1", "Vers – Zeile 1"), L("intro_verse_2", "Vers – Zeile 2"), L("intro_verse_3", "Vers – Zeile 3 (kursiv)"), A("intro_sub", "Text"),
     H("Portfolio-Vorschau"), L("pt_eyebrow", "Kleine Überschrift"), ...TITLE("pt_title", "Überschrift"), L("pt_button", "Button-Text"),
     H("Leistungs-Vorschau"), L("st_eyebrow", "Kleine Überschrift"), ...TITLE("st_title", "Überschrift"), A("st_text", "Text"), L("st_button", "Button-Text"),

@@ -2,6 +2,10 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useGo } from "./nav";
 import { list, useContent } from "./useContent";
+import { HOME_DEFAULTS } from "./defaults";
+
+// Saved slides from before labels existed get the label of the matching default photo.
+const withLabel = (t) => ({ ...t, label: t.label ?? HOME_DEFAULTS.tiles.find((d) => d.src === t.src)?.label });
 
 const INTERVAL = 6500;
 
@@ -11,7 +15,7 @@ const fade = (delay) => ({ initial: { opacity: 0 }, animate: { opacity: 1 }, tra
 export const HeroArch = () => {
   const go = useGo();
   const home = useContent("home");
-  const tiles = list(home.tiles).filter((t) => t?.src);
+  const tiles = list(home.tiles).filter((t) => t?.src).map(withLabel);
   const [cur, setCur] = useState(0);
   useEffect(() => {
     if (tiles.length < 2) return undefined;
@@ -24,6 +28,11 @@ export const HeroArch = () => {
         {tiles.map((t, i) => (
           <img key={i} src={t.src} alt={t.alt} className={i === cur ? "on" : ""} loading={i === 0 ? "eager" : "lazy"} data-testid={`hero-slide-${i}`} />
         ))}
+        <div className="hero-slide-label ha-label" aria-live="polite">
+          {tiles.map((t, i) => t.label && (
+            <span key={i} className={i === cur ? "on" : ""} data-testid={i === cur ? "hero-slide-label" : undefined}>{t.label}</span>
+          ))}
+        </div>
       </motion.div>
       <motion.div className="ha-copy" {...fade(0.4)}>
         <h1 className="ha-title" data-testid="hero-title">Poetry <em>of</em> Moments</h1>
