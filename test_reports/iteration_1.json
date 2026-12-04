@@ -1,0 +1,33 @@
+{
+  "summary": "Tested the Clerk sign-up fix on /admin at 1440px and 390px. Direct navigation to /admin/sign-up DOES render the Clerk SignUp flow (proceeds to Clerk's bot-protection/verification step, as expected per playbook for headless browsers). Other pages (/, /portfolio, /leistungen) still render normally (HTTP 200). HOWEVER, the Clerk <SignIn withSignUp> component on /admin does NOT render any visible 'Sign up' (or 'Registrieren') link anywhere in the sign-in card at either viewport, so a real user cannot reach /admin/sign-up from the sign-in card. The primary user-reported bug ('clicking Sign up on /admin does nothing') is therefore NOT fixed from the user's perspective: clicking Sign up on the sign-in card is still impossible because the link never appears.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "Admin.jsx SignIn (<SignIn routing='hash' signUpUrl='/admin/sign-up' withSignUp />)",
+        "issue": "No 'Sign up' / 'Registrieren' link is rendered in the Clerk sign-in card at /admin on desktop (1440x900) or mobile (390x844). Full text of .adm-signin is only: 'Continue to poetryofmoments Admin / Email address / Password / Continue / Development mode'. DOM scan for /sign.?up|registrier/i on the full page returned 0 matches. withSignUp therefore has no visible effect. Most likely cause: the Clerk development instance has sign-ups disabled (Restrictions in Clerk Dashboard -> User & Authentication -> Restrictions / Sign-up modes), so Clerk hides the sign-up footer link regardless of the withSignUp prop. The /admin/sign-up route itself works, so directly linking to it would unblock users.",
+        "selector": ".adm-signin .cl-rootBox",
+        "priority": "HIGH"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [
+    "The /admin/sign-up route and <SignUp> component work correctly, but the Clerk <SignIn withSignUp> does not expose a 'Sign up' link on the sign-in card, so end-users still cannot get to sign-up from /admin. Fix options (either is fine): (a) Enable public sign-ups for this Clerk instance (Dashboard -> Restrictions -> set Sign-up mode to Public / allow sign-ups) so Clerk renders the footer sign-up link automatically; or (b) Render an explicit link next to the Clerk card in Admin.jsx, e.g. <Link to='/admin/sign-up'>Registrieren</Link> inside <Show when='signed-out'>, so the UI never depends on Clerk's internal footer. Option (b) is the safer, self-contained fix and matches the user's original expectation.",
+    "After fix, re-verify: at both 1440px and 390px the sign-in card shows a visible 'Sign up'/'Registrieren' link; clicking it navigates to /admin/sign-up; from /admin/sign-up a 'Sign in' link returns to /admin."
+  ],
+  "critical_code_review_comments": [
+    "Admin.jsx: relying on Clerk's internal `withSignUp` to expose the sign-up link is fragile because its rendering depends on the Clerk dashboard's sign-up restriction setting; an explicit local link to /admin/sign-up would be more robust.",
+    "ClerkAuthProvider.jsx: signUpUrl='/admin/sign-up' and routes are configured correctly; no issue there."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "n/a", "frontend": "60%"},
+  "test_credentials": "none used; no permanent accounts created (stopped before verification code step on /admin/sign-up as instructed).",
+  "seed_data_creation": "none",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Verified: (1) /admin/sign-up route mounts Clerk <SignUp> and reaches Clerk's protect-check/verification step (expected for headless browsers per playbook — do NOT treat the Cloudflare 'Verify you are human' / '/admin/sign-up/protect-check' screen as a bug). (2) /, /portfolio, /leistungen all return 200 and render. Unverified because the UI element is missing: the user's reported flow of clicking 'Sign up' from /admin cannot be reproduced because the Clerk sign-in card never renders a sign-up link in the current preview configuration. Once main agent adds an explicit <Link to='/admin/sign-up'> or enables Clerk public sign-ups, re-run: goto /admin -> look for a visible 'Sign up'/'Registrieren' link in .adm-signin, click it, expect URL /admin/sign-up and a form with email+password inputs; then from /admin/sign-up click 'Sign in' and expect to return to /admin.",
+  "rca of the issue": "Root cause of residual bug: the Clerk <SignIn> component only renders its 'Sign up' footer link when the Clerk instance permits public sign-ups. On this preview's Clerk dev instance, public sign-ups appear to be restricted, so the `withSignUp` + `signUpUrl` props do not produce any visible link. The React routing fix (new /admin/sign-up route + provider signUpUrl) is correct and verified working, but a user on /admin has no way to click through to it. Mitigation: either flip Clerk's sign-up restriction to allow public sign-ups, or (preferred) add an explicit <Link>/anchor to /admin/sign-up in Admin.jsx so the entry point is UI-owned and does not depend on Clerk dashboard config."
+}

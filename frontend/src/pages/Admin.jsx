@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import axios from "axios";
 import { toast } from "sonner";
 import { Show, SignIn, SignUp, SignOutButton, useAuth } from "@clerk/react";
@@ -70,7 +71,8 @@ export default function Admin({ mode }) {
         </div>
         <Show when="signed-out"><div className="adm-signin">{mode === "signup"
           ? <SignUp routing="path" path="/admin/sign-up" signInUrl="/admin" />
-          : <SignIn routing="hash" signUpUrl="/admin/sign-up" withSignUp />}</div></Show>
+          : <SignIn routing="hash" signUpUrl="/admin/sign-up" withSignUp />}
+          {mode !== "signup" && <p className="adm-note">Noch kein Konto? <Link to="/admin/sign-up" data-testid="admin-signup-link">Hier registrieren</Link></p>}</div></Show>
         <Show when="signed-in"><Panel /></Show>
       </section>
     </ClerkAuthProvider>
