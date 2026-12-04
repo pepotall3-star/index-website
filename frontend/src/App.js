@@ -12,6 +12,7 @@ import Portfolio from "@/pages/Portfolio";
 import PortfolioCategory from "@/pages/PortfolioCategory";
 import Leistungen from "@/pages/Leistungen";
 import Admin from "@/pages/Admin";
+import UeberUns from "@/pages/UeberUns";
 
 const useLenis = () => {
   useEffect(() => {
@@ -39,6 +40,7 @@ function App() {
             <Route path="/portfolio/:slug" element={<PortfolioCategory />} />
             <Route path="/portfolio/:slug/:story" element={<PortfolioCategory />} />
             <Route path="/leistungen" element={<Leistungen />} />
+            <Route path="/ueber-uns" element={<UeberUns />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/admin/sign-up/*" element={<Admin mode="signup" />} />
             <Route path="*" element={<Home />} />

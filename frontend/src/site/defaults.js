@@ -44,9 +44,36 @@ export const ABOUT_DEFAULTS = {
   text: "Mit viel Herz, Liebe zum Detail und einem Blick für das Besondere begleiten wir Hochzeiten und erzählen eure ganz persönliche Geschichte in authentischen Bildern.",
   soon: "Weitere Einblicke in uns und unsere Arbeit folgen bald.",
   facts: [{ label: "Zuhause", value: "Dresden" }, { label: "Wir", value: "Ein Ehepaar" }, { label: "Familie", value: "Eltern von zwei Kindern" }],
-  button: "Lasst uns sprechen",
+  button: "Mehr über uns",
   image: ABOUT_IMG,
   image_alt: "Das Fotografenpaar von poetryofmoments mit Kamera",
+};
+
+export const ABOUT_PAGE_DEFAULTS = {
+  meta_title: "Über uns – poetryofmoments Fotografie Dresden",
+  meta_description: "Wir sind ein Ehepaar aus Dresden und halten gemeinsam die schönsten Momente im Leben fest. Lernt uns und unsere Philosophie kennen.",
+  eyebrow: "Über uns",
+  title_1: "Zwei Blicke,",
+  title_2: "eine Leidenschaft.",
+  intro: "Wir sind ein Ehepaar aus Dresden, teilen die Leidenschaft für die Fotografie und halten gemeinsam die schönsten Momente im Leben fest.",
+  image: ABOUT_IMG,
+  image_alt: "Das Fotografenpaar von poetryofmoments mit Kamera",
+  story_eyebrow: "Unsere Geschichte",
+  story_title_1: "Wer wir",
+  story_title_2: "sind.",
+  story_text: "Als Eltern von zwei Kindern wissen wir, wie wertvoll echte Emotionen und unvergessliche Augenblicke sind.\n\nMit viel Herz, Liebe zum Detail und einem Blick für das Besondere begleiten wir Hochzeiten und erzählen eure ganz persönliche Geschichte in authentischen Bildern.\n\n[Platzhalter: Hier könnt ihr mehr über euch erzählen – wie ihr zur Fotografie gekommen seid, was euch verbindet und was euch antreibt.]",
+  phil_eyebrow: "Unsere Philosophie",
+  phil_title_1: "Was uns",
+  phil_title_2: "wichtig ist.",
+  phil_text: "[Platzhalter: Beschreibt hier eure Philosophie – wie ihr fotografiert und was eure Bilder ausmacht.]",
+  values: [
+    { title: "[Platzhalter: Wert 1]", text: "[Platzhalter: kurze Beschreibung]" },
+    { title: "[Platzhalter: Wert 2]", text: "[Platzhalter: kurze Beschreibung]" },
+    { title: "[Platzhalter: Wert 3]", text: "[Platzhalter: kurze Beschreibung]" },
+  ],
+  close_title_1: "Lasst uns",
+  close_title_2: "kennenlernen.",
+  close_button: "Kontakt aufnehmen",
 };
 
 export const CONTACT_DEFAULTS = {
@@ -129,7 +156,7 @@ export const PRICES_DEFAULTS = {
 export const LEGAL_DEFAULTS = { impressum: toText(LEGAL.Impressum), datenschutz: toText(LEGAL.Datenschutz) };
 
 export const ALL_DEFAULTS = {
-  home: HOME_DEFAULTS, about: ABOUT_DEFAULTS, portfolio: PORTFOLIO_DEFAULTS, services: SERVICES_DEFAULTS,
+  home: HOME_DEFAULTS, about: ABOUT_DEFAULTS, about_page: ABOUT_PAGE_DEFAULTS, portfolio: PORTFOLIO_DEFAULTS, services: SERVICES_DEFAULTS,
   prices: PRICES_DEFAULTS, contact: CONTACT_DEFAULTS, legal: LEGAL_DEFAULTS,
 };
 

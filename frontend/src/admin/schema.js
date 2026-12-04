@@ -22,6 +22,14 @@ export const SCHEMA = {
     ["facts", "Kurzinfos", "list", { fields: [L("label", "Bezeichnung"), L("value", "Wert")] }],
     L("button", "Button-Text"), ["image", "Foto", "img"], L("image_alt", "Bildbeschreibung"),
   ],
+  about_page: [
+    H("Kopfbereich"), L("eyebrow", "Kleine Überschrift"), ...TITLE("title", "Überschrift"), A("intro", "Einleitung"), ["image", "Foto", "img"], L("image_alt", "Bildbeschreibung"),
+    H("Unsere Geschichte"), L("story_eyebrow", "Kleine Überschrift"), ...TITLE("story_title", "Überschrift"), A("story_text", "Text (Absätze durch Leerzeile trennen)", { rows: 8 }),
+    H("Philosophie"), L("phil_eyebrow", "Kleine Überschrift"), ...TITLE("phil_title", "Überschrift"), A("phil_text", "Text (Absätze durch Leerzeile trennen)", { rows: 6 }),
+    ["values", "Was uns ausmacht", "list", { title: "title", fields: [L("title", "Titel"), A("text", "Text")] }],
+    H("Abschluss"), ...TITLE("close_title", "Überschrift"), L("close_button", "Button-Text"),
+    H("Google"), L("meta_title", "Seitentitel"), A("meta_description", "Beschreibung"),
+  ],
   portfolio: [
     H("Portfolio-Übersicht"), ...TITLE("title", "Überschrift"), A("lead", "Einleitung"),
     L("cta_eyebrow", "Hinweis unten – kleine Überschrift"), A("cta_text", "Hinweis unten – Text"), L("cta_button", "Hinweis unten – Button"),
@@ -71,6 +79,6 @@ export const SCHEMA = {
 };
 
 export const TABS = [
-  ["home", "Startseite"], ["about", "Über uns"], ["portfolio", "Portfolio"], ["services", "Leistungen"],
+  ["home", "Startseite"], ["about", "Über uns (Startseite)"], ["about_page", "Seite Über uns"], ["portfolio", "Portfolio"], ["services", "Leistungen"],
   ["prices", "Preise"], ["contact", "Kontakt & Fußzeile"], ["legal", "Rechtstexte"],
 ];

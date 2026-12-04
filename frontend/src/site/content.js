@@ -42,7 +42,7 @@ export const NAV_LINKS = [
   ["/", "Start", "start"],
   ["/portfolio", "Portfolio", "portfolio"],
   ["/leistungen", "Preise & Leistungen", "leistungen"],
-  ["/#about", "Über uns", "about"],
+  ["/ueber-uns", "Über uns", "about"],
   ["/#kontakt", "Kontakt", "kontakt"],
 ];
 

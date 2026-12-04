@@ -33,7 +33,7 @@ export const About = () => {
             <dl className="about-facts">
               {list(t.facts).map(({ label: k, value: v }, i) => (<div key={i}><dt>{k}</dt><dd>{v}</dd></div>))}
             </dl>
-            <button className="btn btn-dark" onClick={() => go("/#kontakt")} data-testid="about-contact-button"><span>{t.button}</span></button>
+            <button className="btn btn-dark" onClick={() => go("/ueber-uns")} data-testid="about-contact-button"><span>{t.button}</span></button>
           </Reveal>
         </div>
       </div>
