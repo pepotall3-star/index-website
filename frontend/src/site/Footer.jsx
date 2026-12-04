@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { LogoMark } from "./Logo";
+import { Logo } from "./Logo";
 import { EASE } from "./content";
 import { useGo } from "./nav";
 import { useContent } from "./useContent";
@@ -64,7 +64,7 @@ export const Footer = () => {
           <p className="ital footer-slogan">{t.footer_slogan}</p>
           <button className="btn btn-light" onClick={() => go("/#kontakt")} data-testid="footer-inquiry-button"><span>{t.footer_button}</span></button>
         </div>
-        <div className="footer-word" aria-hidden="true"><LogoMark size={64} /><span>poetryofmoments</span></div>
+        <div className="footer-word"><Logo className="logo-footer" testId="footer-logo" onClick={() => go("/")} /></div>
         <div className="footer-row">
           <span>© {year} poetryofmoments · Dresden</span>
           <a href={`mailto:${t.email}`} data-testid="footer-email-link">{t.email}</a>
