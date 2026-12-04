@@ -21,7 +21,8 @@
      "src": "/photos/wedding-4.jpg",
      "alt": "Ein Tag voller Liebe – Anna & Max, Bild 4"
     }
-   ]
+   ],
+   "sample_id": "sample-hochzeiten-1"
   },
   {
    "title": "Für immer beginnt heute – Julia & Daniel",
@@ -44,7 +45,8 @@
      "src": "/photos/wedding-5.jpg",
      "alt": "Für immer beginnt heute – Julia & Daniel, Bild 4"
     }
-   ]
+   ],
+   "sample_id": "sample-hochzeiten-2"
   },
   {
    "title": "Ein Sommer voller Erinnerungen – Lisa & Tom",
@@ -67,7 +69,8 @@
      "src": "/photos/wedding-6.jpg",
      "alt": "Ein Sommer voller Erinnerungen – Lisa & Tom, Bild 4"
     }
-   ]
+   ],
+   "sample_id": "sample-hochzeiten-3"
   },
   {
    "title": "Zwei Herzen, eine Geschichte – Sophie & Paul",
@@ -90,7 +93,8 @@
      "src": "/photos/wedding-1.jpg",
      "alt": "Zwei Herzen, eine Geschichte – Sophie & Paul, Bild 4"
     }
-   ]
+   ],
+   "sample_id": "sample-hochzeiten-4"
   }
  ],
  "paare": [
@@ -115,7 +119,8 @@
      "src": "/photos/couple-4.jpg",
      "alt": "Einfach wir zwei – Marie & Jonas, Bild 4"
     }
-   ]
+   ],
+   "sample_id": "sample-paare-1"
   },
   {
    "title": "Zuhause ist, wo du bist – Clara & Ben",
@@ -138,7 +143,8 @@
      "src": "/photos/couple-5.jpg",
      "alt": "Zuhause ist, wo du bist – Clara & Ben, Bild 4"
     }
-   ]
+   ],
+   "sample_id": "sample-paare-2"
   },
   {
    "title": "Salzige Luft und große Gefühle – Mia & Felix",
@@ -161,7 +167,8 @@
      "src": "/photos/couple-6.jpg",
      "alt": "Salzige Luft und große Gefühle – Mia & Felix, Bild 4"
     }
-   ]
+   ],
+   "sample_id": "sample-paare-3"
   },
   {
    "title": "Mit dir durch jede Jahreszeit – Nina & Lukas",
@@ -184,7 +191,8 @@
      "src": "/photos/couple-1.jpg",
      "alt": "Mit dir durch jede Jahreszeit – Nina & Lukas, Bild 4"
     }
-   ]
+   ],
+   "sample_id": "sample-paare-4"
   }
  ],
  "familien": [
@@ -209,7 +217,8 @@
      "src": "/photos/family-4.jpg",
      "alt": "Unser kleines großes Glück – Familie Weber, Bild 4"
     }
-   ]
+   ],
+   "sample_id": "sample-familien-1"
   },
   {
    "title": "Ein Nachmittag voller Lachen – Familie Schneider",
@@ -232,7 +241,8 @@
      "src": "/photos/family-5.jpg",
      "alt": "Ein Nachmittag voller Lachen – Familie Schneider, Bild 4"
     }
-   ]
+   ],
+   "sample_id": "sample-familien-2"
   },
   {
    "title": "Gemeinsam unterwegs – Familie Hoffmann",
@@ -255,7 +265,8 @@
      "src": "/photos/family-1.jpg",
      "alt": "Gemeinsam unterwegs – Familie Hoffmann, Bild 4"
     }
-   ]
+   ],
+   "sample_id": "sample-familien-3"
   },
   {
    "title": "Generationen voller Liebe – Familie Berger",
@@ -278,7 +289,8 @@
      "src": "/photos/family-2.jpg",
      "alt": "Generationen voller Liebe – Familie Berger, Bild 4"
     }
-   ]
+   ],
+   "sample_id": "sample-familien-4"
   }
  ],
  "schwangerschaft": [
@@ -303,7 +315,8 @@
      "src": "/photos/maternity-4.jpg",
      "alt": "Ein kleines Wunder wächst – Laura, Bild 4"
     }
-   ]
+   ],
+   "sample_id": "sample-schwangerschaft-1"
   },
   {
    "title": "Vorfreude zu dritt – Anna & David",
@@ -326,7 +339,8 @@
      "src": "/photos/maternity-5.jpg",
      "alt": "Vorfreude zu dritt – Anna & David, Bild 4"
     }
-   ]
+   ],
+   "sample_id": "sample-schwangerschaft-2"
   },
   {
    "title": "Die Magie des Anfangs – Emilia",
@@ -349,7 +363,8 @@
      "src": "/photos/maternity-1.jpg",
      "alt": "Die Magie des Anfangs – Emilia, Bild 4"
     }
-   ]
+   ],
+   "sample_id": "sample-schwangerschaft-3"
   },
   {
    "title": "Ein neues Kapitel beginnt – Familie Müller",
@@ -372,7 +387,8 @@
      "src": "/photos/maternity-2.jpg",
      "alt": "Ein neues Kapitel beginnt – Familie Müller, Bild 4"
     }
-   ]
+   ],
+   "sample_id": "sample-schwangerschaft-4"
   }
  ]
 }

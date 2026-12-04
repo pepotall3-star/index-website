@@ -174,7 +174,7 @@ SAMPLE_STORIES = json.loads((Path(__file__).parent / "sample_stories.json").read
 
 @api_router.post("/admin/import-sample-stories")
 async def import_sample_stories(user: dict = Depends(require_admin)):
-    """One-time import: appends the 16 sample stories; existing titles per category are skipped, nothing is removed."""
+    """One-time import: appends the 16 sample stories; samples already present (by fixed sample_id) are skipped, nothing is removed."""
     old = await db.site_content.find_one({"key": "portfolio"}, {"_id": 0})
     cats = (old or {}).get("data", {}).get("categories")
     if not isinstance(cats, list) or not cats:
@@ -183,9 +183,9 @@ async def import_sample_stories(user: dict = Depends(require_admin)):
     for cat in cats:
         samples = SAMPLE_STORIES.get(cat.get("slug"), [])
         stories = cat.get("stories") if isinstance(cat.get("stories"), list) else []
-        titles = {str(s.get("title", "")).strip() for s in stories}
+        present = {s.get("sample_id") for s in stories if s.get("sample_id")}
         for s in samples:
-            if s["title"] in titles:
+            if s["sample_id"] in present:
                 skipped += 1
             else:
                 stories.append(s)

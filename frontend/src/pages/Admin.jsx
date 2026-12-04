@@ -49,7 +49,7 @@ const Panel = () => {
   };
 
   const importSamples = async () => {
-    if (!window.confirm("Die 16 Beispiel-Reportagen zum Portfolio hinzufügen? Bestehende Inhalte bleiben erhalten, gleiche Titel werden übersprungen.")) return;
+    if (!window.confirm("Die 16 Beispiel-Reportagen zum Portfolio hinzufügen? Bestehende Inhalte bleiben erhalten, bereits übernommene Beispiele werden übersprungen.")) return;
     try {
       const headers = { Authorization: `Bearer ${await getToken()}` };
       const { data: r } = await axios.post(`${API}/admin/import-sample-stories`, {}, { headers });
