@@ -3,7 +3,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { LogoMark } from "./Logo";
 import { EASE, EMAIL, INSTAGRAM } from "./content";
 import { useGo } from "./nav";
-import { LEGAL } from "./legal";
+import { useContent } from "./useContent";
+import { LEGAL_DEFAULTS, parseLegal } from "./defaults";
 
 const Line = ({ text }) => {
   if (Array.isArray(text)) return <ul>{text.map((t) => <li key={t}>{t}</li>)}</ul>;
@@ -16,8 +17,9 @@ const Line = ({ text }) => {
 };
 
 const LegalBody = ({ title }) => {
-  const sections = LEGAL[title];
-  if (!sections) {
+  const legal = useContent("legal", LEGAL_DEFAULTS);
+  const sections = parseLegal(title === "Impressum" ? legal.impressum : legal.datenschutz);
+  if (!sections.length) {
     return <p className="muted">[Platzhalter] Hier kommt eure Datenschutzerklärung hin.</p>;
   }
   return (

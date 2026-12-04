@@ -2,9 +2,13 @@ import { motion } from "framer-motion";
 import { MaskLines, Reveal } from "../site/Motion";
 import { EASE } from "../site/content";
 import { useGo } from "../site/nav";
-import { CLOSING_IMGS, EXTRAS, GALLERY_BG, PACKAGES, STEPS, WEDDING_IMGS } from "./data";
+import { CLOSING_IMGS, GALLERY_BG, STEPS, WEDDING_IMGS } from "./data";
+import { useContent } from "../site/useContent";
+import { PRICES_DEFAULTS } from "../site/defaults";
 
-export const Experience = () => (
+export const Experience = () => {
+  const { packages } = useContent("prices", PRICES_DEFAULTS);
+  return (
   <section id="experience" className="sv-exp sec-ivory" data-testid="services-experience">
     <div className="wrap">
       <div className="exp-head">
@@ -12,8 +16,8 @@ export const Experience = () => (
         <Reveal delay={0.1}><p className="ch-verse">Findet das Shooting, das zu euch und euren Momenten passt.</p></Reveal>
       </div>
       <div className="pkg-grid">
-        {PACKAGES.map(([dur, price, n], i) => (
-          <motion.div key={dur} className="pkg" data-testid={`package-${i}`}
+        {(Array.isArray(packages) ? packages : []).map(({ dur, price, images: n }, i) => (
+          <motion.div key={`${dur}-${i}`} className="pkg" data-testid={`package-${i}`}
             initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 1, ease: EASE, delay: (i % 3) * 0.08 }}>
             <span className="pkg-num">0{i + 1}</span>
@@ -26,9 +30,12 @@ export const Experience = () => (
       <Reveal><p className="pkg-note">Gilt für Paar-, Familien- und Schwangerschaftsshootings. Inklusive persönlicher Vorbereitung, Bildbearbeitung, privater Online-Galerie und 15 km Anfahrt.</p></Reveal>
     </div>
   </section>
-);
+  );
+};
 
-export const CompleteGallery = () => (
+export const CompleteGallery = () => {
+  const { extras } = useContent("prices", PRICES_DEFAULTS);
+  return (
   <section className="sv-gal" data-testid="services-gallery">
     <div className="sv-gal-bg" style={{ backgroundImage: `url(${GALLERY_BG})` }} aria-hidden="true" />
     <div className="wrap sv-gal-in">
@@ -40,8 +47,8 @@ export const CompleteGallery = () => (
         </Reveal>
       </div>
       <Reveal delay={0.15} className="extras">
-        {EXTRAS.map(([n, price], i) => (
-          <div key={n} className="extra" data-testid={`extra-${i}`}>
+        {(Array.isArray(extras) ? extras : []).map(({ count: n, price }, i) => (
+          <div key={`${n}-${i}`} className="extra" data-testid={`extra-${i}`}>
             <span className="extra-n">+{n}</span>
             <span className="extra-label">zusätzliche professionell bearbeitete Bilder</span>
             <span className="extra-price">{price}</span>
@@ -51,10 +58,12 @@ export const CompleteGallery = () => (
       </Reveal>
     </div>
   </section>
-);
+  );
+};
 
 export const Wedding = () => {
   const go = useGo();
+  const prices = useContent("prices", PRICES_DEFAULTS);
   return (
     <section className="offer-sec tone-hochzeit" data-testid="services-wedding">
       <span className="offer-numeral" aria-hidden="true">I</span>
@@ -71,11 +80,11 @@ export const Wedding = () => {
             <div className="wed-price-row">
               <div>
                 <span className="wed-from">Hochzeitsbegleitungen</span>
-                <span className="wed-price" data-testid="wedding-price">ab 1.090 €</span>
+                <span className="wed-price" data-testid="wedding-price">{prices.wedding_price}</span>
               </div>
               <button className="btn btn-dark" onClick={() => go("/#kontakt")} data-testid="wedding-inquiry-button"><span>Hochzeit anfragen</span></button>
             </div>
-            <p className="wed-note">Jede Hochzeit ist einzigartig. Deshalb erstellen wir euch gerne ein individuelles Angebot, passend zu euren Wünschen und der gewünschten Begleitungsdauer.</p>
+            <p className="wed-note">{prices.wedding_note}</p>
           </Reveal>
         </div>
         <div className="wed-strip">

@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
+    "@clerk/react": "6.17.0",
     "@fontsource/cinzel": "^5.3.0",
     "@fontsource/jost": "^5.3.0",
     "@fontsource/playfair-display": "^5.3.0",

@@ -21,12 +21,17 @@ ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
 from emailer import EMAIL_FROM_NAME, send_email  # noqa: E402
+from clerk_auth import _http, _secret_key, CLERK_BACKEND_API, clerk_router, require_user  # noqa: E402
+from fastapi import Depends  # noqa: E402
+from starlette.concurrency import run_in_threadpool  # noqa: E402
 
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
 OWNER_EMAIL = "poetzschfotografie@gmail.com"
+ADMIN_EMAILS = {"poetzschfotografie@gmail.com"}
+CONTENT_KEYS = {"home", "prices", "legal"}
 CONTACT_FORM_ENABLED = False
 RETENTION_DAYS = 90
 
@@ -104,6 +109,59 @@ async def root():
     return {"message": "poetryofmoments api"}
 
 
+_admin_cache: dict[str, tuple[float, bool]] = {}
+
+
+def _verified_emails(user_id: str) -> set[str]:
+    r = _http.get(f"{CLERK_BACKEND_API}/users/{user_id}", timeout=10,
+                  headers={"Authorization": f"Bearer {_secret_key()}", "User-Agent": "emergent-clerk-auth"})
+    if r.status_code != 200:
+        raise HTTPException(502, "Benutzer konnte nicht geprüft werden")
+    return {e["email_address"].lower() for e in r.json().get("email_addresses", [])
+            if (e.get("verification") or {}).get("status") == "verified"}
+
+
+async def require_admin(user: dict = Depends(require_user)) -> dict:
+    uid = user["user_id"]
+    hit = _admin_cache.get(uid)
+    if not hit or time.monotonic() - hit[0] > 300:
+        ok = bool(await run_in_threadpool(_verified_emails, uid) & ADMIN_EMAILS)
+        hit = (time.monotonic(), ok)
+        _admin_cache[uid] = hit
+    if not hit[1]:
+        raise HTTPException(403, "Kein Zugang")
+    return user
+
+
+class ContentIn(BaseModel):
+    data: dict
+
+
+@api_router.get("/content/{key}")
+async def get_content(key: str):
+    if key not in CONTENT_KEYS:
+        raise HTTPException(404)
+    doc = await db.site_content.find_one({"key": key}, {"_id": 0, "data": 1, "updated_at": 1})
+    return doc or {"data": None}
+
+
+@api_router.get("/admin/me")
+async def admin_me(user: dict = Depends(require_admin)):
+    return {"ok": True}
+
+
+@api_router.put("/admin/content/{key}")
+async def put_content(key: str, payload: ContentIn, user: dict = Depends(require_admin)):
+    if key not in CONTENT_KEYS:
+        raise HTTPException(404)
+    now = datetime.now(timezone.utc).isoformat()
+    old = await db.site_content.find_one({"key": key}, {"_id": 0})
+    if old:
+        await db.content_history.insert_one({**old, "archived_at": now})
+    await db.site_content.update_one({"key": key}, {"$set": {"data": payload.data, "updated_at": now}}, upsert=True)
+    return {"ok": True, "updated_at": now}
+
+
 @api_router.post("/contact", response_model=ContactOut)
 async def create_contact(payload: ContactIn, request: Request):
     if not CONTACT_FORM_ENABLED:
@@ -127,6 +185,7 @@ async def create_contact(payload: ContactIn, request: Request):
 
 
 app.include_router(api_router)
+app.include_router(clerk_router)
 
 app.add_middleware(
     CORSMiddleware,

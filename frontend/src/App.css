@@ -301,6 +301,27 @@ em { font-family: var(--ital); font-style: italic; text-transform: none; letter-
   .ha-title { font-size: 6.9vw; letter-spacing: 0.06em; }
 }
 
+/* admin */
+.adm { min-height: 100svh; background: var(--ivory); padding: 120px var(--pad) 80px; max-width: 900px; margin: 0 auto; }
+.adm-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+.adm-head h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+.adm-signin { display: flex; justify-content: center; }
+.adm-note { color: var(--muted); }
+.adm-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2rem; }
+.adm-tabs button { border: 1px solid var(--stone) !important; border-radius: 999px; padding: 0.6rem 1.2rem !important; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; }
+.adm-tabs button.on { background: var(--char); color: var(--ivory); }
+.adm-form { display: grid; gap: 1.4rem; }
+.adm-form h2 { font-size: 1rem; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 1rem; }
+.adm-field { display: grid; gap: 6px; }
+.adm-field > span { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.adm-field small { color: var(--muted); font-size: 0.8rem; }
+.adm input, .adm textarea { width: 100%; border: 1px solid rgba(41, 39, 37, 0.25); background: #fff; padding: 0.7rem 0.8rem; font: 400 1rem var(--sans); color: var(--char); border-radius: 2px; }
+.adm textarea { line-height: 1.5; }
+.adm-rows { display: grid; gap: 10px; }
+.adm-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)) auto; gap: 8px; align-items: center; }
+.adm-x { font-size: 0.75rem; color: #8a3b2e; text-decoration: underline; }
+.adm-save { justify-self: start; margin-top: 1rem; position: sticky; bottom: 16px; background: var(--ivory); }
+
 /* shared section titles */
 .sec-title { font-size: clamp(2.2rem, 5vw, 4.8rem); line-height: 1.05; margin-bottom: 1.8rem; }
 .sec-title em { color: #7a5a42; }

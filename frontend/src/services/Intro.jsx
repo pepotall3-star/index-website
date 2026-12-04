@@ -3,6 +3,8 @@ import { Car, Images, MessagesSquare, Sparkles } from "lucide-react";
 import { MaskLines, Reveal } from "../site/Motion";
 import { EASE } from "../site/content";
 import { HERO_IMGS, INCLUDED, OFFERS } from "./data";
+import { useContent } from "../site/useContent";
+import { PRICES_DEFAULTS } from "../site/defaults";
 
 const ICONS = { Car, Images, MessagesSquare, Sparkles };
 
@@ -30,7 +32,9 @@ export const ServicesHero = () => (
   </section>
 );
 
-export const Included = () => (
+export const Included = () => {
+  const { travel } = useContent("prices", PRICES_DEFAULTS);
+  return (
   <section className="sv-incl sec-ivory" data-testid="services-included">
     <div className="wrap">
       <Reveal><span className="eyebrow">In jedem Shooting enthalten</span></Reveal>
@@ -42,14 +46,15 @@ export const Included = () => (
             <Reveal key={t} delay={i * 0.08} className="incl-item" data-testid={`included-${i}`}>
               <span className="incl-icon"><Icon size={22} strokeWidth={1.1} /></span>
               <h3>{t}</h3>
-              <p>{d}</p>
+              <p>{icon === "Car" ? travel : d}</p>
             </Reveal>
           );
         })}
       </div>
     </div>
   </section>
-);
+  );
+};
 
 const clipIn = (from) => ({ hidden: { clipPath: from }, show: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.5, ease: EASE } } });
 const InView = ({ className, children }) => (

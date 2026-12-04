@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { useGo } from "./nav";
+import { useContent } from "./useContent";
+import { HOME_DEFAULTS } from "./defaults";
 
 const TILES = [
   { src: "/photos/hero.jpg", alt: "Hochzeit: Brautpaar im weichen Abendlicht", cls: "ha-center" },
@@ -13,6 +15,7 @@ const fade = (delay) => ({ initial: { opacity: 0 }, animate: { opacity: 1 }, tra
 
 export const HeroArch = () => {
   const go = useGo();
+  const home = useContent("home", HOME_DEFAULTS);
   return (
     <section id="start" className="ha" data-testid="hero-section">
       <motion.div className="ha-frame" {...fade(0.1)}>
@@ -27,9 +30,9 @@ export const HeroArch = () => {
       </motion.div>
       <motion.div className="ha-copy" {...fade(0.4)}>
         <h1 className="ha-title" data-testid="hero-title">Poetry <em>of</em> Moments</h1>
-        <p className="ha-slogan" data-testid="hero-slogan">Echte Momente. Für immer festgehalten.</p>
+        <p className="ha-slogan" data-testid="hero-slogan">{home.slogan}</p>
         <button className="btn btn-light" onClick={() => go("/portfolio")} data-testid="hero-explore-button">
-          <span>Unsere Arbeit entdecken</span>
+          <span>{home.button}</span>
         </button>
       </motion.div>
     </section>
