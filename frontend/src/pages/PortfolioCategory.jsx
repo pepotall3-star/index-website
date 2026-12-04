@@ -8,7 +8,19 @@ import { EASE } from "../site/content";
 import { useGo, usePageMeta } from "../site/nav";
 import { list, useContent } from "../site/useContent";
 
-const Hero = ({ c, go }) => {
+const slugify = (s) => String(s || "").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "reportage";
+
+// Stories with a URL slug derived from the title (duplicates get -2, -3 …).
+const storiesOf = (c) => {
+  const seen = {};
+  return list(c?.stories).filter((s) => s?.title).map((s) => {
+    const base = slugify(s.title);
+    seen[base] = (seen[base] || 0) + 1;
+    return { ...s, slug: seen[base] > 1 ? `${base}-${seen[base]}` : base };
+  });
+};
+
+const Hero = ({ eyebrow, heading, intro, cover, back, go }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
@@ -16,17 +28,17 @@ const Hero = ({ c, go }) => {
     <section ref={ref} className="gal-hero sec-dark" data-testid="gallery-hero">
       <div className="wrap gal-hero-grid">
         <div className="gal-hero-copy">
-          <a href="/portfolio" className="back-link" data-testid="gallery-back-link" onClick={(e) => { e.preventDefault(); go("/portfolio"); }}>
-            <ArrowLeft size={16} strokeWidth={1.3} /> Zurück zum Portfolio
+          <a href={back.to} className="back-link" data-testid="gallery-back-link" onClick={(e) => { e.preventDefault(); go(back.to); }}>
+            <ArrowLeft size={16} strokeWidth={1.3} /> {back.label}
           </a>
           <motion.span className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 0.85 }} transition={{ duration: 1, delay: 0.3 }}>
-            Portfolio · {c.roman} · {c.name}
+            {eyebrow}
           </motion.span>
-          <MaskLines as="h1" onLoad className="gal-title" testId="gallery-title" lines={c.heading.split(" ").length > 2 ? [c.heading.split(" ").slice(0, 2).join(" "), c.heading.split(" ").slice(2).join(" ")] : c.heading.split(" ")} />
-          <motion.p className="gal-intro" data-testid="gallery-intro" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: EASE, delay: 0.7 }}>{c.intro}</motion.p>
+          <MaskLines as="h1" onLoad className="gal-title" testId="gallery-title" lines={heading.split(" ").length > 2 ? [heading.split(" ").slice(0, 2).join(" "), heading.split(" ").slice(2).join(" ")] : heading.split(" ")} />
+          {intro && <motion.p className="gal-intro" data-testid="gallery-intro" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: EASE, delay: 0.7 }}>{intro}</motion.p>}
         </div>
         <motion.div className="gal-hero-img" initial={{ clipPath: "inset(100% 0% 0% 0%)" }} animate={{ clipPath: "inset(0% 0% 0% 0%)" }} transition={{ duration: 1.6, ease: EASE, delay: 0.15 }}>
-          <motion.img src={c.cover} alt={`${c.name}: Titelbild`} style={{ y }} />
+          <motion.img src={cover} alt={`${heading}: Titelbild`} style={{ y }} />
         </motion.div>
       </div>
     </section>
@@ -55,13 +67,32 @@ const Masonry = ({ c, onOpen }) => (
   </section>
 );
 
+const StoryCards = ({ c, stories, go }) => (
+  <section className="gal-body sec-ivory" data-testid="story-grid">
+    <div className="wrap story-grid">
+      {stories.map((s, i) => {
+        const to = `/portfolio/${c.slug}/${s.slug}`;
+        return (
+          <Reveal key={s.slug} delay={(i % 3) * 0.08}>
+            <a href={to} className="story-card" data-testid={`story-card-${s.slug}`} onClick={(e) => { e.preventDefault(); go(to); }}>
+              <span className="story-img"><img src={s.cover || list(s.images)[0]?.src} alt={`${s.title}: Titelbild`} loading="lazy" decoding="async" /></span>
+              <span className="story-title">{s.title}</span>
+              <span className="story-more">Reportage ansehen <ArrowRight size={15} strokeWidth={1.2} /></span>
+            </a>
+          </Reveal>
+        );
+      })}
+    </div>
+  </section>
+);
+
 const NextAndContact = ({ n, t, go }) => (
     <>
       <section className="gal-next sec-beige" data-testid="gallery-next">
-        <a href={`/portfolio/${n.slug}`} className="wrap gal-next-in" data-testid="gallery-next-link" onClick={(e) => { e.preventDefault(); go(`/portfolio/${n.slug}`); }}>
-          <span className="gal-next-img"><img src={n.cover} alt={`${n.name}: Vorschau`} loading="lazy" /></span>
+        <a href={n.to} className="wrap gal-next-in" data-testid="gallery-next-link" onClick={(e) => { e.preventDefault(); go(n.to); }}>
+          <span className="gal-next-img"><img src={n.img} alt={`${n.name}: Vorschau`} loading="lazy" /></span>
           <span className="gal-next-copy">
-            <span className="eyebrow">Nächster Bereich</span>
+            <span className="eyebrow">{n.label}</span>
             <span className="gal-next-name">{n.name}</span>
             <span className="gal-next-cta">Galerie ansehen <ArrowRight size={18} strokeWidth={1.2} /></span>
           </span>
@@ -79,23 +110,45 @@ const NextAndContact = ({ n, t, go }) => (
 );
 
 export default function PortfolioCategory() {
-  const { slug } = useParams();
+  const { slug, story } = useParams();
   const t = useContent("portfolio");
   const cats = list(t.categories);
   const idx = cats.findIndex((x) => x.slug === slug);
   const c = cats[idx];
+  const stories = storiesOf(c);
+  const sIdx = stories.findIndex((s) => s.slug === story);
+  const s = stories[sIdx];
   const go = useGo();
-  usePageMeta(c?.title ?? "Portfolio – poetryofmoments", c?.description);
+  usePageMeta(s ? `${s.title} – ${c.name} – poetryofmoments` : c?.title ?? "Portfolio – poetryofmoments", s?.text || c?.description);
   const [lb, setLb] = useState(null);
   const close = useCallback(() => setLb(null), []);
-  const step = useCallback((d) => setLb((s) => s && ({ ...s, index: (s.index + d + s.chapter.images.length) % s.chapter.images.length })), []);
+  const step = useCallback((d) => setLb((st) => st && ({ ...st, index: (st.index + d + st.chapter.images.length) % st.chapter.images.length })), []);
   if (!c) return <Navigate to="/portfolio" replace />;
+  if (story && !s) return <Navigate to={`/portfolio/${c.slug}`} replace />;
+  const nc = cats[(idx + 1) % cats.length];
+  const nextCat = { to: `/portfolio/${nc.slug}`, img: nc.cover, name: nc.name, label: "Nächster Bereich" };
+  const eyebrow = `Portfolio · ${c.roman} · ${c.name}`;
+  if (s) {
+    const ns = stories[(sIdx + 1) % stories.length];
+    const next = stories.length > 1
+      ? { to: `/portfolio/${c.slug}/${ns.slug}`, img: ns.cover || list(ns.images)[0]?.src, name: ns.title, label: "Nächste Reportage" }
+      : nextCat;
+    const chapter = { title: s.title, images: list(s.images).map((im) => im.src) };
+    return (
+      <div key={`${c.slug}/${s.slug}`}>
+        <Hero eyebrow={eyebrow} heading={s.title} intro={s.text} cover={s.cover || chapter.images[0]} back={{ to: `/portfolio/${c.slug}`, label: `Zurück zu ${c.name}` }} go={go} />
+        <Masonry c={{ images: s.images }} onOpen={(index) => setLb({ chapter, index })} />
+        <NextAndContact n={next} t={t} go={go} />
+        <Lightbox state={lb} onClose={close} onStep={step} />
+      </div>
+    );
+  }
   const chapter = { title: c.heading, images: list(c.images).map((im) => im.src) };
   return (
     <div key={c.slug}>
-      <Hero c={c} go={go} />
-      <Masonry c={c} onOpen={(index) => setLb({ chapter, index })} />
-      <NextAndContact n={cats[(idx + 1) % cats.length]} t={t} go={go} />
+      <Hero eyebrow={eyebrow} heading={c.heading} intro={c.intro} cover={c.cover} back={{ to: "/portfolio", label: "Zurück zum Portfolio" }} go={go} />
+      {stories.length ? <StoryCards c={c} stories={stories} go={go} /> : <Masonry c={c} onOpen={(index) => setLb({ chapter, index })} />}
+      <NextAndContact n={nextCat} t={t} go={go} />
       <Lightbox state={lb} onClose={close} onStep={step} />
     </div>
   );

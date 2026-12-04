@@ -16,6 +16,8 @@
 - 2026 earlier: site, portfolio pages, Leistungen, legal texts, privacy changes, A1 admin (home slogan/button, prices, legal).
 - 2026-12-04: Sign-up fix (/admin/sign-up route + link). Published.
 - 2026-12-04: C1 Fundament – all texts of all pages + image paths editable in admin (7 tabs). Tested (iteration_2: 100%).
+- 2026-12-04: Home hero back to arch window with cross-fading areas (label, click → category). New logo (swirl PNG mask src/logo-symbol.png + Cinzel wordmark) in header/footer.
+- 2026-12-04: Portfolio Reportagen for all 4 categories: categories[].stories[] {title, text, cover, images[]}; /portfolio/:slug shows story cards when stories exist (else old gallery); /portfolio/:slug/:story gallery (slug from title). Admin: nested list "Reportagen". Self-tested via screenshots (390/1440).
 - 2026-12-04: C1 additions – required-field validation (all text/image fields except opts.optional; error toast + red field), per-field/list "Original" reset, "Ganzen Bereich zurücksetzen". Tested (iteration_3: 100%). Published.
 
 ## Roadmap (approved order, estimates)

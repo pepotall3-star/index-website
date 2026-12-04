@@ -31,6 +31,10 @@ export const SCHEMA = {
       ["cover", "Titelbild", "img"],
       ["images", "Galerie-Bilder", "list", { fields: [["src", "Bild", "img"], L("alt", "Bildbeschreibung")] }],
       ["placeholders", "Anzahl Platzhalter-Kacheln", "num"],
+      ["stories", "Reportagen (sobald eine angelegt ist, zeigt die Kategorie Reportage-Karten statt der Galerie oben)", "list", { title: "title", fields: [
+        L("title", "Titel (ergibt auch die Adresse, z. B. „Hochzeit Anna & Max“)"), A("text", "Kurztext"), ["cover", "Titelbild", "img"],
+        ["images", "Bilder der Reportage", "list", { fields: [["src", "Bild", "img"], L("alt", "Bildbeschreibung")] }],
+      ] }],
       L("title", "Seitentitel für Google"), A("description", "Beschreibung für Google"),
     ] }],
   ],
