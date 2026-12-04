@@ -325,7 +325,11 @@ em { font-family: var(--ital); font-style: italic; text-transform: none; letter-
 .adm-img { display: flex; gap: 10px; align-items: center; }
 .adm-img img { width: 56px; height: 56px; object-fit: cover; flex: none; }
 .adm-x { font-size: 0.75rem; color: #8a3b2e; text-decoration: underline; }
-.adm-save { justify-self: start; margin-top: 1rem; position: sticky; bottom: 16px; background: var(--ivory); }
+.adm-save { justify-self: start; }
+.adm-actions { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; margin-top: 1rem; position: sticky; bottom: 0; padding: 12px 0; background: var(--ivory); }
+.adm-bad { border-color: #a1372a !important; background: #fdf3f1 !important; }
+.adm-err { color: #a1372a; font-style: normal; font-size: 0.85rem; }
+.adm-reset { display: inline-flex; align-items: center; gap: 4px; margin-left: 10px; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: none; color: var(--char); text-decoration: underline; }
 
 /* shared section titles */
 .sec-title { font-size: clamp(2.2rem, 5vw, 4.8rem); line-height: 1.05; margin-bottom: 1.8rem; }

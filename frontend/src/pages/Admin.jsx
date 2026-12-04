@@ -55,7 +55,7 @@ const Panel = () => {
       <nav className="adm-tabs">
         {TABS.map(([k, l]) => <button key={k} className={tab === k ? "on" : ""} onClick={() => setTab(k)} data-testid={`admin-tab-${k}`}>{l}</button>)}
       </nav>
-      <ContentForm key={tab} name={tab} fields={SCHEMA[tab]} value={data[tab]} onSave={(v) => save(tab, v)} />
+      <ContentForm key={tab} name={tab} fields={SCHEMA[tab]} value={data[tab]} defaults={DEFAULTS[tab]} onSave={(v) => save(tab, v)} />
     </>
   );
 };

@@ -18,7 +18,7 @@ export const SCHEMA = {
   ],
   about: [
     L("eyebrow", "Kleine Überschrift"), ...TITLE("title", "Überschrift"),
-    A("lead", "Erster Absatz"), A("text", "Zweiter Absatz"), A("soon", "Hinweis (leer lassen zum Ausblenden)"),
+    A("lead", "Erster Absatz"), A("text", "Zweiter Absatz"), A("soon", "Hinweis (leer lassen zum Ausblenden)", { optional: true }),
     ["facts", "Kurzinfos", "list", { fields: [L("label", "Bezeichnung"), L("value", "Wert")] }],
     L("button", "Button-Text"), ["image", "Foto", "img"], L("image_alt", "Bildbeschreibung"),
   ],
@@ -39,7 +39,7 @@ export const SCHEMA = {
     H("In jedem Shooting enthalten"), L("incl_eyebrow", "Kleine Überschrift"), ...TITLE("incl_title", "Überschrift"),
     ["included", "Leistungen", "list", { fixed: true, title: "title", fields: [L("title", "Titel"), A("text", "Text")] }],
     L("travel_title", "Titel „Anfahrt“ (Text unter „Preise“)"),
-    H("Nr. I – Hochzeit"), L("wed_eyebrow", "Kleine Überschrift"), L("wed_heading", "Überschrift"), L("wed_sub", "Untertitel"), A("wed_text_1", "Text 1"), A("wed_text_2", "Text 2"), L("wed_label", "Bezeichnung über dem Preis"), L("wed_button", "Button-Text"),
+    H("Nr. I – Hochzeit"), L("wed_eyebrow", "Kleine Überschrift"), L("wed_heading", "Überschrift"), L("wed_sub", "Untertitel"), A("wed_text_1", "Text 1"), A("wed_text_2", "Text 2 (optional)", { optional: true }), L("wed_label", "Bezeichnung über dem Preis"), L("wed_button", "Button-Text"),
     H("Nr. II–IV – Paare, Familien, Schwangerschaft"),
     ["offers", "Bereiche", "list", { fixed: true, title: "heading", fields: [L("title", "Bereich"), L("heading", "Überschrift"), L("sub", "Untertitel"), A("text", "Text")] }],
     L("offer_link", "Link-Text zu den Paketen"), A("offers_note", "Hinweis darunter"),
