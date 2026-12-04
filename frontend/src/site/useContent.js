@@ -31,3 +31,14 @@ export const useContent = (key) => {
 };
 
 export const list = (v) => (Array.isArray(v) ? v : []);
+
+// True once saved content has been fetched (or the fetch failed).
+export const useContentReady = () => {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let off = false;
+    loadAll().then(() => { if (!off) setReady(true); });
+    return () => { off = true; };
+  }, []);
+  return ready;
+};

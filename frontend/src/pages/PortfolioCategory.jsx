@@ -6,7 +6,7 @@ import { MaskLines, Reveal } from "../site/Motion";
 import { Lightbox } from "../site/Lightbox";
 import { EASE } from "../site/content";
 import { useGo, usePageMeta } from "../site/nav";
-import { list, useContent } from "../site/useContent";
+import { list, useContent, useContentReady } from "../site/useContent";
 
 const slugify = (s) => String(s || "").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "reportage";
 
@@ -112,6 +112,7 @@ const NextAndContact = ({ n, t, go }) => (
 export default function PortfolioCategory() {
   const { slug, story } = useParams();
   const t = useContent("portfolio");
+  const ready = useContentReady();
   const cats = list(t.categories);
   const idx = cats.findIndex((x) => x.slug === slug);
   const c = cats[idx];
@@ -124,7 +125,7 @@ export default function PortfolioCategory() {
   const close = useCallback(() => setLb(null), []);
   const step = useCallback((d) => setLb((st) => st && ({ ...st, index: (st.index + d + st.chapter.images.length) % st.chapter.images.length })), []);
   if (!c) return <Navigate to="/portfolio" replace />;
-  if (story && !s) return <Navigate to={`/portfolio/${c.slug}`} replace />;
+  if (story && !s) return ready ? <Navigate to={`/portfolio/${c.slug}`} replace /> : <div className="sec-dark" style={{ minHeight: "100svh" }} />;
   const nc = cats[(idx + 1) % cats.length];
   const nextCat = { to: `/portfolio/${nc.slug}`, img: nc.cover, name: nc.name, label: "Nächster Bereich" };
   const eyebrow = `Portfolio · ${c.roman} · ${c.name}`;
